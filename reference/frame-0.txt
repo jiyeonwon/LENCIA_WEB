@@ -1,0 +1,694 @@
+const imgUnknown141 = "https://www.figma.com/api/mcp/asset/f51e2a24-eb61-4848-b8fb-346b806664b7.png";
+const imgChatGpt2026112407071011 = "https://www.figma.com/api/mcp/asset/928cbf6c-94df-44d5-ae67-718b840d7a2f.png";
+const imgUnknown142 = "https://www.figma.com/api/mcp/asset/3f8dcdef-f110-48fa-849c-8c26f41affb1.png";
+const imgChatGpt2026112407071012 = "https://www.figma.com/api/mcp/asset/432761c6-89d3-44fd-899b-6f3ccafb911e.png";
+const imgUnknown143 = "https://www.figma.com/api/mcp/asset/7d3b26c7-4f07-4615-bfba-9e82d369e56e.png";
+const imgChatGpt2026112407071013 = "https://www.figma.com/api/mcp/asset/0caf85b8-d58f-4d7f-b397-4af4ded4f41f.png";
+const imgUnknown144 = "https://www.figma.com/api/mcp/asset/ec52f081-d93e-4b58-8c3f-efae5f40eefa.png";
+const imgChatGpt2026112407071014 = "https://www.figma.com/api/mcp/asset/b471c1ff-f0cf-4835-b653-45bd714b684c.png";
+const imgUnknown145 = "https://www.figma.com/api/mcp/asset/2b01ad63-45e3-4e25-8467-628c9f639640.png";
+const imgChatGpt2026112407071015 = "https://www.figma.com/api/mcp/asset/9f6f2418-7f6d-42a6-bf38-4b344861aaec.png";
+const imgUnknown146 = "https://www.figma.com/api/mcp/asset/8392e923-c2ca-41c9-80b8-e54d5ec10c74.png";
+const imgChatGpt2026112407071016 = "https://www.figma.com/api/mcp/asset/f0d4fda3-2282-41ff-ab97-eec43dd0bb87.png";
+const imgIconUser = "https://www.figma.com/api/mcp/asset/6e77f6ce-632e-4a80-a9c6-6f8bd1595377.svg";
+const imgIconSearch = "https://www.figma.com/api/mcp/asset/251cc448-c3b6-4748-912d-cb5eca1434e9.svg";
+const imgIconChevronRight = "https://www.figma.com/api/mcp/asset/e2962622-9d07-4abc-a857-4e3d0b42d6a3.svg";
+const imgEllipse5486 = "https://www.figma.com/api/mcp/asset/1e5c47cc-c6c3-4f3d-9e95-45756e5f672a.svg";
+const imgWaterDrop = "https://www.figma.com/api/mcp/asset/a826f5a6-f8a3-4559-aeeb-90af93aa8788.svg";
+const imgStarOutline = "https://www.figma.com/api/mcp/asset/127756f6-a142-44ef-af2c-77d9483710f3.svg";
+const imgIconHeart = "https://www.figma.com/api/mcp/asset/cf1eaa96-6d3b-45d7-a58f-c34539700578.svg";
+const imgEllipse5487 = "https://www.figma.com/api/mcp/asset/7947e8bd-2370-43cd-9b77-c80cd5f89e72.svg";
+const imgWaterDrop1 = "https://www.figma.com/api/mcp/asset/1794d255-cb36-4ccb-9105-460dd0846fd4.svg";
+const imgStarOutline1 = "https://www.figma.com/api/mcp/asset/f185e964-fd65-4e19-bce3-6a3080c39071.svg";
+const imgIconHeart1 = "https://www.figma.com/api/mcp/asset/836615f5-1a82-4d5a-96ed-86ed9deac284.svg";
+const imgEllipse5488 = "https://www.figma.com/api/mcp/asset/94bdaf59-7169-4684-838d-200e510ef963.svg";
+const imgWaterDrop2 = "https://www.figma.com/api/mcp/asset/535bb692-7831-40c3-96ba-57bd10409196.svg";
+const imgStarOutline2 = "https://www.figma.com/api/mcp/asset/b8d79bca-87a8-4384-9514-7cac4b5681cd.svg";
+const imgIconHeart2 = "https://www.figma.com/api/mcp/asset/5694e8dc-25f9-4020-8376-2e96da2b2a86.svg";
+const imgStarOutline3 = "https://www.figma.com/api/mcp/asset/5fcbfd11-b500-4ec0-bbc3-96350d7a56b3.svg";
+const imgIconHeart3 = "https://www.figma.com/api/mcp/asset/2b722847-ca73-4dd5-8377-55816b765402.svg";
+const imgStarOutline4 = "https://www.figma.com/api/mcp/asset/8ad07f9f-a609-4866-b769-9b77ee9c9f1d.svg";
+const imgIconHeart4 = "https://www.figma.com/api/mcp/asset/f02a8060-b15a-478e-aa23-c439144f8a17.svg";
+
+export default function Component() {
+  return (
+    <div className="bg-white relative size-full" data-node-id="2255:8007" data-name="샵">
+      <div className="absolute bg-[#e2efff] content-stretch flex flex-col h-[111px] items-center justify-center left-0 px-[120px] py-[24px] top-0 w-[1920px]" data-node-id="2255:8030">
+        <div className="flex-[1_0_0] min-h-px relative w-[1680px]" data-node-id="2255:8031">
+          <div className="absolute content-stretch flex items-center left-0 top-0" data-node-id="2255:8032">
+            <p className="[word-break:break-word] font-['Outfit:ExtraLight'] font-extralight leading-[1.4] relative shrink-0 text-[#3f5d83] text-[48px] tracking-[-0.96px] whitespace-nowrap" data-node-id="2255:8033">
+              LENCIA
+            </p>
+          </div>
+          <div className="absolute left-[1656px] size-[24px] top-[19px]" data-node-id="2255:8034" data-name="icon-user">
+            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconUser} />
+          </div>
+          <div className="absolute left-[1604px] size-[24px] top-[21px]" data-node-id="2255:8035" data-name="icon-search">
+            <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconSearch} />
+          </div>
+        </div>
+      </div>
+      <div className="[word-break:break-word] absolute content-stretch flex font-['Pretendard:SemiBold'] gap-[92px] items-center leading-[1.4] left-[120px] not-italic text-[#639ce6] text-[20px] top-[144px] tracking-[-0.4px] whitespace-nowrap" data-node-id="2255:8036">
+        <p className="relative shrink-0" data-node-id="2255:8037">
+          HOME
+        </p>
+        <p className="relative shrink-0" data-node-id="2255:8038">
+          SHOP
+        </p>
+        <p className="relative shrink-0" data-node-id="2255:8039">
+          TRY ON
+        </p>
+        <p className="relative shrink-0" data-node-id="2255:8040">
+          STORES
+        </p>
+        <p className="relative shrink-0" data-node-id="2255:8041">
+          ABOUT
+        </p>
+      </div>
+      <div className="absolute content-stretch flex flex-col items-start left-[120px] top-[252px] w-[517.959px]" data-node-id="2255:6481">
+        <p className="[word-break:break-word] font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative shrink-0 text-[#0f1114] text-[28.936px] tracking-[-0.5787px] w-full" data-node-id="2255:6482">
+          LENCIA BEST LENS
+        </p>
+      </div>
+      <div className="absolute content-stretch flex flex-col items-start left-[120px] top-[326px] w-[1680px]" data-node-id="2255:6483">
+        <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-node-id="2255:6484">
+          <div className="content-stretch flex gap-[11.574px] items-center relative shrink-0 w-[465px]" data-node-id="2255:6485">
+            <div className="bg-[#e2efff] border-[#639ce6] border-[1.447px] border-solid content-stretch flex items-center justify-center pb-[8.681px] pt-[7.234px] px-[30.383px] relative rounded-[34.723px] shrink-0" data-node-id="2255:6486">
+              <p className="[word-break:break-word] font-['Pretendard:Medium'] leading-[1.4] not-italic relative shrink-0 text-[#639ce6] text-[17.362px] text-center tracking-[-0.3472px] whitespace-nowrap" data-node-id="2255:6487">
+                원데이
+              </p>
+            </div>
+            <div className="border-[#8a949e] border-[1.447px] border-solid content-stretch flex items-center justify-center pb-[8.681px] pt-[7.234px] px-[30.383px] relative rounded-[34.723px] shrink-0" data-node-id="2255:6488">
+              <p className="[word-break:break-word] font-['Pretendard:Medium'] leading-[1.4] not-italic relative shrink-0 text-[#8a949e] text-[17.362px] text-center tracking-[-0.3472px] whitespace-nowrap" data-node-id="2255:6489">
+                한달용
+              </p>
+            </div>
+            <div className="border-[#8a949e] border-[1.447px] border-solid content-stretch flex items-center justify-center pb-[8.681px] pt-[7.234px] px-[30.383px] relative rounded-[34.723px] shrink-0" data-node-id="2255:6490">
+              <p className="[word-break:break-word] font-['Pretendard:Medium'] leading-[1.4] not-italic relative shrink-0 text-[#8a949e] text-[17.362px] text-center tracking-[-0.3472px] whitespace-nowrap" data-node-id="2255:6491">
+                장기 착용
+              </p>
+            </div>
+            <div className="border-[#8a949e] border-[1.447px] border-solid content-stretch flex items-center justify-center pb-[8.681px] pt-[7.234px] px-[30.383px] relative rounded-[34.723px] shrink-0" data-node-id="2255:8047">
+              <p className="[word-break:break-word] font-['Pretendard:Medium'] leading-[1.4] not-italic relative shrink-0 text-[#8a949e] text-[17.362px] text-center tracking-[-0.3472px] whitespace-nowrap" data-node-id="2255:8048">
+                난시 렌즈
+              </p>
+            </div>
+            <div className="border-[#8a949e] border-[1.447px] border-solid content-stretch flex items-center justify-center pb-[8.681px] pt-[7.234px] px-[30.383px] relative rounded-[34.723px] shrink-0" data-node-id="2255:8050">
+              <p className="[word-break:break-word] font-['Pretendard:Medium'] leading-[1.4] not-italic relative shrink-0 text-[#8a949e] text-[17.362px] text-center tracking-[-0.3472px] whitespace-nowrap" data-node-id="2255:8051">
+                축고정 렌즈
+              </p>
+            </div>
+            <div className="border-[#8a949e] border-[1.447px] border-solid content-stretch flex items-center justify-center pb-[8.681px] pt-[7.234px] px-[30.383px] relative rounded-[34.723px] shrink-0" data-node-id="2255:8053">
+              <p className="[word-break:break-word] font-['Pretendard:Medium'] leading-[1.4] not-italic relative shrink-0 text-[#8a949e] text-[17.362px] text-center tracking-[-0.3472px] whitespace-nowrap" data-node-id="2255:8054">
+                투명 렌즈
+              </p>
+            </div>
+          </div>
+          <div className="content-stretch flex gap-[17.362px] items-center justify-end relative shrink-0" data-node-id="2255:6492">
+            <p className="[word-break:break-word] font-['Pretendard:Medium'] leading-[1.4] not-italic relative shrink-0 text-[#8a949e] text-[17.362px] text-center tracking-[-0.3472px] whitespace-nowrap" data-node-id="2255:6493">
+              전체보기
+            </p>
+            <div className="relative shrink-0 size-[34.723px]" data-node-id="2255:6494" data-name="icon-chevron-right">
+              <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconChevronRight} />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="absolute content-stretch flex items-start justify-between left-[120px] top-[434px] w-[1677px]" data-node-id="2255:8056">
+        <div className="content-stretch flex flex-col gap-[25.595px] items-start relative shrink-0 w-[310.8px]" data-node-id="2255:6497" data-name="상품">
+          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I2255:6497;2196:14124">
+            <div className="flex items-center justify-center relative shrink-0 w-full" data-node-id="I2255:6497;2196:14125">
+              <div className="-scale-y-100 flex-none w-full">
+                <div className="content-stretch flex flex-col items-start relative w-full">
+                  <div className="grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0 w-full" data-node-id="I2255:6497;2196:14126">
+                    <div className="col-1 flex h-[246.812px] items-center justify-center ml-0 mt-0 relative row-1 w-full" data-node-id="I2255:6497;2196:14127" style={{ containerType: "size" }}>
+                      <div className="-rotate-180 -scale-x-100 flex-none h-[100cqh] w-[100cqw]">
+                        <div className="bg-white overflow-clip relative rounded-[9.647px] size-full">
+                          <div className="absolute h-[324.637px] left-[-55.37px] right-[-66.88px] top-[-59.8px]" data-node-id="I2255:6497;2196:14128" data-name="Unknown-14 1">
+                            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                              <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgUnknown141} />
+                            </div>
+                          </div>
+                          <div className="absolute contents left-[7.31px] top-[12.8px]" data-node-id="I2255:6497;2196:14129">
+                            <div className="absolute flex items-center justify-center left-[223.04px] size-[80.395px] top-[155.4px]" data-node-id="I2255:6497;2196:14130">
+                              <div className="-scale-y-100 flex-none">
+                                <div className="relative size-[80.395px]" data-name="ChatGPT 이미지 2026년 11월 24일 오후 07_07_10-1 1">
+                                  <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgChatGpt2026112407071011} />
+                                </div>
+                              </div>
+                            </div>
+                            <div className="absolute contents left-[7.31px] top-[12.8px]" data-node-id="I2255:6497;2196:14131">
+                              <div className="absolute left-[7.31px] size-[39.393px] top-[12.8px]" data-node-id="I2255:6497;2196:14132">
+                                <div className="absolute inset-[0_-8.16%_-16.33%_-8.16%]">
+                                  <img alt="" className="block max-w-none size-full" src={imgEllipse5486} />
+                                </div>
+                              </div>
+                              <div className="absolute flex items-center justify-center left-[15.35px] top-[17.62px] w-[23.314px]" data-node-id="I2255:6497;2196:14133">
+                                <div className="-scale-y-100 flex-none rotate-180">
+                                  <div className="content-stretch flex flex-col items-center relative w-[23.314px]">
+                                    <div className="flex items-center justify-center relative shrink-0" data-node-id="I2255:6497;2196:14134">
+                                      <div className="-scale-y-100 flex-none rotate-180">
+                                        <div className="relative size-[19.295px]" data-name="Water drop">
+                                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgWaterDrop} />
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div className="flex items-center justify-center min-w-full relative shrink-0 w-[min-content]" data-node-id="I2255:6497;2196:14136">
+                                      <div className="-scale-y-100 flex-none rotate-180 w-full">
+                                        <p className="[word-break:break-word] bg-clip-text font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative text-[5.628px] text-[transparent] tracking-[-0.1126px] w-full" style={{ backgroundImage: "linear-gradient(181.565796107884deg, rgb(155, 194, 244) 3.6914%, rgb(29, 58, 96) 96.313%)" }}>
+                                          PUSCON
+                                        </p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I2255:6497;2196:14137">
+            <div className="content-stretch flex flex-col gap-[14.626px] items-start relative shrink-0 w-full" data-node-id="I2255:6497;2196:14138">
+              <div className="[word-break:break-word] content-stretch flex flex-col font-['Pretendard:SemiBold'] gap-[14.626px] items-start leading-[1.4] not-italic relative shrink-0 w-full" data-node-id="I2255:6497;2196:14139">
+                <div className="content-stretch flex flex-col gap-[7.313px] items-start relative shrink-0 w-full" data-node-id="I2255:6497;2196:14140">
+                  <p className="relative shrink-0 text-[25.595px] text-black tracking-[-0.5119px] w-full" data-node-id="I2255:6497;2196:14141">
+                    GLACIER 블루 그레이 (10P)
+                  </p>
+                  <p className="relative shrink-0 text-[#58616a] text-[21.939px] tracking-[-0.4388px] w-full" data-node-id="I2255:6497;2196:14142">
+                    13.2mm (1Day 권장)
+                  </p>
+                </div>
+                <p className="relative shrink-0 text-[25.595px] text-black tracking-[-0.5119px] w-full" data-node-id="I2255:6497;2196:14143">
+                  25,000원
+                </p>
+              </div>
+              <div className="content-stretch flex flex-col gap-[14.626px] items-start relative shrink-0 w-[263.266px]" data-node-id="I2255:6497;2196:14144">
+                <div className="content-stretch flex gap-[12.798px] items-center relative shrink-0 w-full" data-node-id="I2255:6497;2196:14145">
+                  <div className="content-stretch flex gap-[7.313px] items-center relative shrink-0" data-node-id="I2255:6497;2196:14146">
+                    <div className="relative shrink-0 size-[29.252px]" data-node-id="I2255:6497;2196:14147" data-name="Star outline">
+                      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgStarOutline} />
+                    </div>
+                    <p className="[word-break:break-word] font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative shrink-0 text-[#58616a] text-[21.939px] tracking-[-0.4388px] whitespace-nowrap" data-node-id="I2255:6497;2196:14150">
+                      5.0 (2,302)
+                    </p>
+                  </div>
+                  <div className="content-stretch flex gap-[7.313px] items-center relative shrink-0" data-node-id="I2255:6497;2196:14151">
+                    <div className="relative shrink-0 size-[29.252px]" data-node-id="I2255:6497;2196:14152" data-name="icon-heart">
+                      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconHeart} />
+                    </div>
+                    <p className="[word-break:break-word] font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative shrink-0 text-[#58616a] text-[21.939px] tracking-[-0.4388px] whitespace-nowrap" data-node-id="I2255:6497;2196:14153">
+                      27,673
+                    </p>
+                  </div>
+                </div>
+                <div className="content-stretch flex gap-[9.141px] items-center relative shrink-0" data-node-id="I2255:6497;2196:14154">
+                  <div className="bg-[#c5deff] content-stretch flex items-center justify-center px-[43.878px] py-[5.485px] relative rounded-[36.565px] shrink-0 w-[95.068px]" data-node-id="I2255:6497;2196:14155">
+                    <p className="[word-break:break-word] font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative shrink-0 text-[#58616a] text-[14.626px] tracking-[-0.2925px] whitespace-nowrap" data-node-id="I2255:6497;2196:14156">
+                      퍼스콘
+                    </p>
+                  </div>
+                  <div className="bg-[#e5deff] content-stretch flex items-center justify-center px-[43.878px] py-[5.485px] relative rounded-[36.565px] shrink-0 w-[95.068px]" data-node-id="I2255:6497;2196:14157">
+                    <p className="[word-break:break-word] font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative shrink-0 text-[#58616a] text-[14.626px] tracking-[-0.2925px] whitespace-nowrap" data-node-id="I2255:6497;2196:14158">
+                      신제품
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col gap-[25.521px] items-start relative shrink-0 w-[309.903px]" data-node-id="2255:6498" data-name="상품">
+          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I2255:6498;2196:14124">
+            <div className="flex items-center justify-center relative shrink-0 w-full" data-node-id="I2255:6498;2196:14125">
+              <div className="-scale-y-100 flex-none w-full">
+                <div className="content-stretch flex flex-col items-start relative w-full">
+                  <div className="grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0 w-full" data-node-id="I2255:6498;2196:14126">
+                    <div className="col-1 flex h-[246.1px] items-center justify-center ml-0 mt-0 relative row-1 w-full" data-node-id="I2255:6498;2196:14127" style={{ containerType: "size" }}>
+                      <div className="-rotate-180 -scale-x-100 flex-none h-[100cqh] w-[100cqw]">
+                        <div className="bg-white overflow-clip relative rounded-[9.62px] size-full">
+                          <div className="absolute h-[323.7px] left-[-55.21px] right-[-66.59px] top-[-59.63px]" data-node-id="I2255:6498;2196:14128" data-name="Unknown-14 1">
+                            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                              <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgUnknown142} />
+                            </div>
+                          </div>
+                          <div className="absolute contents left-[7.29px] top-[12.76px]" data-node-id="I2255:6498;2196:14129">
+                            <div className="absolute flex items-center justify-center left-[222.4px] size-[80.163px] top-[154.95px]" data-node-id="I2255:6498;2196:14130">
+                              <div className="-scale-y-100 flex-none">
+                                <div className="relative size-[80.163px]" data-name="ChatGPT 이미지 2026년 11월 24일 오후 07_07_10-1 1">
+                                  <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgChatGpt2026112407071012} />
+                                </div>
+                              </div>
+                            </div>
+                            <div className="absolute contents left-[7.29px] top-[12.76px]" data-node-id="I2255:6498;2196:14131">
+                              <div className="absolute left-[7.29px] size-[39.28px] top-[12.76px]" data-node-id="I2255:6498;2196:14132">
+                                <div className="absolute inset-[0_-8.16%_-16.33%_-8.16%]">
+                                  <img alt="" className="block max-w-none size-full" src={imgEllipse5487} />
+                                </div>
+                              </div>
+                              <div className="absolute flex items-center justify-center left-[15.31px] top-[17.57px] w-[23.247px]" data-node-id="I2255:6498;2196:14133">
+                                <div className="-scale-y-100 flex-none rotate-180">
+                                  <div className="content-stretch flex flex-col items-center relative w-[23.247px]">
+                                    <div className="flex items-center justify-center relative shrink-0" data-node-id="I2255:6498;2196:14134">
+                                      <div className="-scale-y-100 flex-none rotate-180">
+                                        <div className="relative size-[19.239px]" data-name="Water drop">
+                                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgWaterDrop1} />
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div className="flex items-center justify-center min-w-full relative shrink-0 w-[min-content]" data-node-id="I2255:6498;2196:14136">
+                                      <div className="-scale-y-100 flex-none rotate-180 w-full">
+                                        <p className="[word-break:break-word] bg-clip-text font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative text-[5.611px] text-[transparent] tracking-[-0.1122px] w-full" style={{ backgroundImage: "linear-gradient(181.57032400586968deg, rgb(155, 194, 244) 3.6914%, rgb(29, 58, 96) 96.313%)" }}>
+                                          PUSCON
+                                        </p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I2255:6498;2196:14137">
+            <div className="content-stretch flex flex-col gap-[14.584px] items-start relative shrink-0 w-full" data-node-id="I2255:6498;2196:14138">
+              <div className="[word-break:break-word] content-stretch flex flex-col font-['Pretendard:SemiBold'] gap-[14.584px] items-start leading-[1.4] not-italic relative shrink-0 w-full" data-node-id="I2255:6498;2196:14139">
+                <div className="content-stretch flex flex-col gap-[7.292px] items-start relative shrink-0 w-full" data-node-id="I2255:6498;2196:14140">
+                  <p className="relative shrink-0 text-[25.521px] text-black tracking-[-0.5104px] w-full" data-node-id="I2255:6498;2196:14141">
+                    HAZE MUSE 라벤더 (10P)
+                  </p>
+                  <p className="relative shrink-0 text-[#58616a] text-[21.876px] tracking-[-0.4375px] w-full" data-node-id="I2255:6498;2196:14142">
+                    13.2mm (1Day 권장)
+                  </p>
+                </div>
+                <p className="relative shrink-0 text-[25.521px] text-black tracking-[-0.5104px] w-full" data-node-id="I2255:6498;2196:14143">
+                  25,000원
+                </p>
+              </div>
+              <div className="content-stretch flex flex-col gap-[14.584px] items-start relative shrink-0 w-[262.506px]" data-node-id="I2255:6498;2196:14144">
+                <div className="content-stretch flex gap-[12.761px] items-center relative shrink-0 w-full" data-node-id="I2255:6498;2196:14145">
+                  <div className="content-stretch flex gap-[7.292px] items-center relative shrink-0" data-node-id="I2255:6498;2196:14146">
+                    <div className="relative shrink-0 size-[29.167px]" data-node-id="I2255:6498;2196:14147" data-name="Star outline">
+                      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgStarOutline1} />
+                    </div>
+                    <p className="[word-break:break-word] font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative shrink-0 text-[#58616a] text-[21.876px] tracking-[-0.4375px] whitespace-nowrap" data-node-id="I2255:6498;2196:14150">
+                      4.8 (1,921)
+                    </p>
+                  </div>
+                  <div className="content-stretch flex gap-[7.292px] items-center relative shrink-0" data-node-id="I2255:6498;2196:14151">
+                    <div className="relative shrink-0 size-[29.167px]" data-node-id="I2255:6498;2196:14152" data-name="icon-heart">
+                      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconHeart1} />
+                    </div>
+                    <p className="[word-break:break-word] font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative shrink-0 text-[#58616a] text-[21.876px] tracking-[-0.4375px] whitespace-nowrap" data-node-id="I2255:6498;2196:14153">
+                      18,641
+                    </p>
+                  </div>
+                </div>
+                <div className="content-stretch flex gap-[9.115px] items-center relative shrink-0" data-node-id="I2255:6498;2196:14154">
+                  <div className="bg-[#c5deff] content-stretch flex items-center justify-center px-[43.751px] py-[5.469px] relative rounded-[36.459px] shrink-0 w-[94.794px]" data-node-id="I2255:6498;2196:14155">
+                    <p className="[word-break:break-word] font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative shrink-0 text-[#58616a] text-[14.584px] tracking-[-0.2917px] whitespace-nowrap" data-node-id="I2255:6498;2196:14156">
+                      퍼스콘
+                    </p>
+                  </div>
+                  <div className="bg-[#e5deff] content-stretch flex items-center justify-center px-[43.751px] py-[5.469px] relative rounded-[36.459px] shrink-0 w-[94.794px]" data-node-id="I2255:6498;2196:14157">
+                    <p className="[word-break:break-word] font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative shrink-0 text-[#58616a] text-[14.584px] tracking-[-0.2917px] whitespace-nowrap" data-node-id="I2255:6498;2196:14158">
+                      신제품
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col gap-[25.711px] items-start relative shrink-0 w-[312.205px]" data-node-id="2255:6503" data-name="상품">
+          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I2255:6503;2196:14124">
+            <div className="flex items-center justify-center relative shrink-0 w-full" data-node-id="I2255:6503;2196:14125">
+              <div className="-scale-y-100 flex-none w-full">
+                <div className="content-stretch flex flex-col items-start relative w-full">
+                  <div className="grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0 w-full" data-node-id="I2255:6503;2196:14126">
+                    <div className="col-1 flex h-[247.927px] items-center justify-center ml-0 mt-0 relative row-1 w-full" data-node-id="I2255:6503;2196:14127" style={{ containerType: "size" }}>
+                      <div className="-rotate-180 -scale-x-100 flex-none h-[100cqh] w-[100cqw]">
+                        <div className="bg-white overflow-clip relative rounded-[9.691px] size-full">
+                          <div className="absolute h-[326.104px] left-[-55.62px] right-[-66.78px] top-[-60.07px]" data-node-id="I2255:6503;2196:14128" data-name="Unknown-14 1">
+                            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                              <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgUnknown143} />
+                            </div>
+                          </div>
+                          <div className="absolute contents left-[7.35px] top-[12.86px]" data-node-id="I2255:6503;2196:14129">
+                            <div className="absolute flex items-center justify-center left-[224.05px] size-[80.758px] top-[156.1px]" data-node-id="I2255:6503;2196:14130">
+                              <div className="-scale-y-100 flex-none">
+                                <div className="relative size-[80.758px]" data-name="ChatGPT 이미지 2026년 11월 24일 오후 07_07_10-1 1">
+                                  <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgChatGpt2026112407071013} />
+                                </div>
+                              </div>
+                            </div>
+                            <div className="absolute contents left-[7.35px] top-[12.86px]" data-node-id="I2255:6503;2196:14131">
+                              <div className="absolute left-[7.35px] size-[39.571px] top-[12.86px]" data-node-id="I2255:6503;2196:14132">
+                                <div className="absolute inset-[0_-8.16%_-16.33%_-8.16%]">
+                                  <img alt="" className="block max-w-none size-full" src={imgEllipse5488} />
+                                </div>
+                              </div>
+                              <div className="absolute flex items-center justify-center left-[15.42px] top-[17.7px] w-[23.42px]" data-node-id="I2255:6503;2196:14133">
+                                <div className="-scale-y-100 flex-none rotate-180">
+                                  <div className="content-stretch flex flex-col items-center relative w-[23.42px]">
+                                    <div className="flex items-center justify-center relative shrink-0" data-node-id="I2255:6503;2196:14134">
+                                      <div className="-scale-y-100 flex-none rotate-180">
+                                        <div className="relative size-[19.382px]" data-name="Water drop">
+                                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgWaterDrop2} />
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div className="flex items-center justify-center min-w-full relative shrink-0 w-[min-content]" data-node-id="I2255:6503;2196:14136">
+                                      <div className="-scale-y-100 flex-none rotate-180 w-full">
+                                        <p className="[word-break:break-word] bg-clip-text font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative text-[5.653px] text-[transparent] tracking-[-0.1131px] w-full" style={{ backgroundImage: "linear-gradient(181.558754951234deg, rgb(155, 194, 244) 3.6914%, rgb(29, 58, 96) 96.313%)" }}>
+                                          PUSCON
+                                        </p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I2255:6503;2196:14137">
+            <div className="content-stretch flex flex-col gap-[14.692px] items-start relative shrink-0 w-full" data-node-id="I2255:6503;2196:14138">
+              <div className="[word-break:break-word] content-stretch flex flex-col font-['Pretendard:SemiBold'] gap-[14.692px] items-start leading-[1.4] not-italic relative shrink-0 w-full" data-node-id="I2255:6503;2196:14139">
+                <div className="content-stretch flex flex-col gap-[7.346px] items-start relative shrink-0 w-full" data-node-id="I2255:6503;2196:14140">
+                  <p className="relative shrink-0 text-[25.711px] text-black tracking-[-0.5142px] w-full" data-node-id="I2255:6503;2196:14141">
+                    AMBER GLOW 브라운 (10P)
+                  </p>
+                  <p className="relative shrink-0 text-[#58616a] text-[22.038px] tracking-[-0.4408px] w-full" data-node-id="I2255:6503;2196:14142">
+                    13.2mm (1Day 권장)
+                  </p>
+                </div>
+                <p className="relative shrink-0 text-[25.711px] text-black tracking-[-0.5142px] w-full" data-node-id="I2255:6503;2196:14143">
+                  20,000원
+                </p>
+              </div>
+              <div className="content-stretch flex flex-col gap-[14.692px] items-start relative shrink-0 w-[264.456px]" data-node-id="I2255:6503;2196:14144">
+                <div className="content-stretch flex gap-[12.855px] items-center relative shrink-0 w-full" data-node-id="I2255:6503;2196:14145">
+                  <div className="content-stretch flex gap-[7.346px] items-center relative shrink-0" data-node-id="I2255:6503;2196:14146">
+                    <div className="relative shrink-0 size-[29.384px]" data-node-id="I2255:6503;2196:14147" data-name="Star outline">
+                      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgStarOutline2} />
+                    </div>
+                    <p className="[word-break:break-word] font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative shrink-0 text-[#58616a] text-[22.038px] tracking-[-0.4408px] whitespace-nowrap" data-node-id="I2255:6503;2196:14150">
+                      5.0 (5,822)
+                    </p>
+                  </div>
+                  <div className="content-stretch flex gap-[7.346px] items-center relative shrink-0" data-node-id="I2255:6503;2196:14151">
+                    <div className="relative shrink-0 size-[29.384px]" data-node-id="I2255:6503;2196:14152" data-name="icon-heart">
+                      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconHeart2} />
+                    </div>
+                    <p className="[word-break:break-word] font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative shrink-0 text-[#58616a] text-[22.038px] tracking-[-0.4408px] whitespace-nowrap" data-node-id="I2255:6503;2196:14153">
+                      52,162
+                    </p>
+                  </div>
+                </div>
+                <div className="content-stretch flex gap-[9.182px] items-center relative shrink-0" data-node-id="I2255:6503;2196:14154">
+                  <div className="bg-[#c5deff] content-stretch flex items-center justify-center px-[44.076px] py-[5.509px] relative rounded-[36.73px] shrink-0 w-[95.498px]" data-node-id="I2255:6503;2196:14155">
+                    <p className="[word-break:break-word] font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative shrink-0 text-[#58616a] text-[14.692px] tracking-[-0.2938px] whitespace-nowrap" data-node-id="I2255:6503;2196:14156">
+                      퍼스콘
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col gap-[25.711px] items-start relative shrink-0 w-[312.205px]" data-node-id="2255:6504" data-name="상품">
+          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I2255:6504;2196:14124">
+            <div className="flex items-center justify-center relative shrink-0 w-full" data-node-id="I2255:6504;2196:14125">
+              <div className="-scale-y-100 flex-none w-full">
+                <div className="content-stretch flex flex-col items-start relative w-full">
+                  <div className="grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0 w-full" data-node-id="I2255:6504;2196:14126">
+                    <div className="col-1 flex h-[247.927px] items-center justify-center ml-0 mt-0 relative row-1 w-full" data-node-id="I2255:6504;2196:14127" style={{ containerType: "size" }}>
+                      <div className="-rotate-180 -scale-x-100 flex-none h-[100cqh] w-[100cqw]">
+                        <div className="bg-white overflow-clip relative rounded-[9.691px] size-full">
+                          <div className="absolute h-[326.104px] left-[-55.62px] right-[-66.78px] top-[-60.07px]" data-node-id="I2255:6504;2196:14128" data-name="Unknown-14 1">
+                            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                              <img alt="" className="absolute left-[0.42%] max-w-none size-full top-[0.22%]" src={imgUnknown144} />
+                            </div>
+                          </div>
+                          <div className="absolute contents left-[7.35px] top-[12.86px]" data-node-id="I2255:6504;2196:14129">
+                            <div className="absolute flex items-center justify-center left-[224.05px] size-[80.758px] top-[156.1px]" data-node-id="I2255:6504;2196:14130">
+                              <div className="-scale-y-100 flex-none">
+                                <div className="relative size-[80.758px]" data-name="ChatGPT 이미지 2026년 11월 24일 오후 07_07_10-1 1">
+                                  <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                                    <img alt="" className="absolute left-[-4.64%] max-w-none size-[110%] top-[-5.37%]" src={imgChatGpt2026112407071014} />
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="absolute contents left-[7.35px] top-[12.86px]" data-node-id="I2255:6504;2196:14131">
+                              <div className="absolute left-[7.35px] size-[39.571px] top-[12.86px]" data-node-id="I2255:6504;2196:14132">
+                                <div className="absolute inset-[0_-8.16%_-16.33%_-8.16%]">
+                                  <img alt="" className="block max-w-none size-full" src={imgEllipse5488} />
+                                </div>
+                              </div>
+                              <div className="absolute flex items-center justify-center left-[15.42px] top-[17.7px] w-[23.42px]" data-node-id="I2255:6504;2196:14133">
+                                <div className="-scale-y-100 flex-none rotate-180">
+                                  <div className="content-stretch flex flex-col items-center relative w-[23.42px]">
+                                    <div className="flex items-center justify-center relative shrink-0" data-node-id="I2255:6504;2196:14134">
+                                      <div className="-scale-y-100 flex-none rotate-180">
+                                        <div className="relative size-[19.382px]" data-name="Water drop">
+                                          <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgWaterDrop2} />
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div className="flex items-center justify-center min-w-full relative shrink-0 w-[min-content]" data-node-id="I2255:6504;2196:14136">
+                                      <div className="-scale-y-100 flex-none rotate-180 w-full">
+                                        <p className="[word-break:break-word] bg-clip-text font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative text-[5.653px] text-[transparent] tracking-[-0.1131px] w-full" style={{ backgroundImage: "linear-gradient(181.558754951234deg, rgb(155, 194, 244) 3.6914%, rgb(29, 58, 96) 96.313%)" }}>
+                                          PUSCON
+                                        </p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I2255:6504;2196:14137">
+            <div className="content-stretch flex flex-col gap-[14.692px] items-start relative shrink-0 w-full" data-node-id="I2255:6504;2196:14138">
+              <div className="[word-break:break-word] content-stretch flex flex-col font-['Pretendard:SemiBold'] gap-[14.692px] items-start leading-[1.4] not-italic relative shrink-0 w-full" data-node-id="I2255:6504;2196:14139">
+                <div className="content-stretch flex flex-col gap-[7.346px] items-start relative shrink-0 w-full" data-node-id="I2255:6504;2196:14140">
+                  <p className="relative shrink-0 text-[25.711px] text-black tracking-[-0.5142px] w-full" data-node-id="I2255:6504;2196:14141">
+                    COCO MELLOW 모카 (10P)
+                  </p>
+                  <p className="relative shrink-0 text-[#58616a] text-[22.038px] tracking-[-0.4408px] w-full" data-node-id="I2255:6504;2196:14142">
+                    13.2mm (1Day 권장)
+                  </p>
+                </div>
+                <p className="relative shrink-0 text-[25.711px] text-black tracking-[-0.5142px] w-full" data-node-id="I2255:6504;2196:14143">
+                  20,000원
+                </p>
+              </div>
+              <div className="content-stretch flex flex-col gap-[14.692px] items-start relative shrink-0 w-[264.456px]" data-node-id="I2255:6504;2196:14144">
+                <div className="content-stretch flex gap-[12.855px] items-center relative shrink-0 w-full" data-node-id="I2255:6504;2196:14145">
+                  <div className="content-stretch flex gap-[7.346px] items-center relative shrink-0" data-node-id="I2255:6504;2196:14146">
+                    <div className="relative shrink-0 size-[29.384px]" data-node-id="I2255:6504;2196:14147" data-name="Star outline">
+                      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgStarOutline2} />
+                    </div>
+                    <p className="[word-break:break-word] font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative shrink-0 text-[#58616a] text-[22.038px] tracking-[-0.4408px] whitespace-nowrap" data-node-id="I2255:6504;2196:14150">
+                      4.9 (6,092)
+                    </p>
+                  </div>
+                  <div className="content-stretch flex gap-[7.346px] items-center relative shrink-0" data-node-id="I2255:6504;2196:14151">
+                    <div className="relative shrink-0 size-[29.384px]" data-node-id="I2255:6504;2196:14152" data-name="icon-heart">
+                      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconHeart2} />
+                    </div>
+                    <p className="[word-break:break-word] font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative shrink-0 text-[#58616a] text-[22.038px] tracking-[-0.4408px] whitespace-nowrap" data-node-id="I2255:6504;2196:14153">
+                      57,325
+                    </p>
+                  </div>
+                </div>
+                <div className="content-stretch flex gap-[9.182px] items-center relative shrink-0" data-node-id="I2255:6504;2196:14154">
+                  <div className="bg-[#c5deff] content-stretch flex items-center justify-center px-[44.076px] py-[5.509px] relative rounded-[36.73px] shrink-0 w-[95.498px]" data-node-id="I2255:6504;2196:14155">
+                    <p className="[word-break:break-word] font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative shrink-0 text-[#58616a] text-[14.692px] tracking-[-0.2938px] whitespace-nowrap" data-node-id="I2255:6504;2196:14156">
+                      퍼스콘
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col gap-[25.526px] items-start relative shrink-0 w-[309.961px]" data-node-id="2255:8094" data-name="상품">
+          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I2255:8094;2196:14124">
+            <div className="flex items-center justify-center relative shrink-0 w-full" data-node-id="I2255:8094;2196:14125">
+              <div className="-scale-y-100 flex-none w-full">
+                <div className="content-stretch flex flex-col items-start relative w-full">
+                  <div className="grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0 w-full" data-node-id="I2255:8094;2196:14126">
+                    <div className="col-1 flex h-[246.145px] items-center justify-center ml-0 mt-0 relative row-1 w-full" data-node-id="I2255:8094;2196:14127" style={{ containerType: "size" }}>
+                      <div className="-rotate-180 -scale-x-100 flex-none h-[100cqh] w-[100cqw]">
+                        <div className="bg-white overflow-clip relative rounded-[9.621px] size-full">
+                          <div className="absolute h-[323.76px] left-[-55.22px] right-[-66.54px] top-[-59.64px]" data-node-id="I2255:8094;2196:14128" data-name="Unknown-14 1">
+                            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                              <img alt="" className="absolute left-0 max-w-none size-full top-0" src={imgUnknown145} />
+                            </div>
+                          </div>
+                          <div className="absolute contents left-[222.44px] top-[154.98px]" data-node-id="I2255:8094;2196:14129">
+                            <div className="absolute flex items-center justify-center left-[222.44px] size-[80.178px] top-[154.98px]" data-node-id="I2255:8094;2196:14130">
+                              <div className="-scale-y-100 flex-none">
+                                <div className="relative size-[80.178px]" data-name="ChatGPT 이미지 2026년 11월 24일 오후 07_07_10-1 1">
+                                  <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgChatGpt2026112407071015} />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I2255:8094;2196:14137">
+            <div className="content-stretch flex flex-col gap-[14.586px] items-start relative shrink-0 w-full" data-node-id="I2255:8094;2196:14138">
+              <div className="[word-break:break-word] content-stretch flex flex-col font-['Pretendard:SemiBold'] gap-[14.586px] items-start leading-[1.4] not-italic relative shrink-0 w-full" data-node-id="I2255:8094;2196:14139">
+                <div className="content-stretch flex flex-col gap-[7.293px] items-start relative shrink-0 w-full" data-node-id="I2255:8094;2196:14140">
+                  <p className="relative shrink-0 text-[25.526px] text-black tracking-[-0.5105px] w-full" data-node-id="I2255:8094;2196:14141">
+                    DUSK SATIN 블랙 (10P)
+                  </p>
+                  <p className="relative shrink-0 text-[#58616a] text-[21.88px] tracking-[-0.4376px] w-full" data-node-id="I2255:8094;2196:14142">
+                    13.2mm (1Day 권장)
+                  </p>
+                </div>
+                <p className="relative shrink-0 text-[25.526px] text-black tracking-[-0.5105px] w-full" data-node-id="I2255:8094;2196:14143">
+                  20,000원
+                </p>
+              </div>
+              <div className="content-stretch flex flex-col gap-[14.586px] items-start relative shrink-0 w-[262.555px]" data-node-id="I2255:8094;2196:14144">
+                <div className="content-stretch flex gap-[12.763px] items-center relative shrink-0 w-full" data-node-id="I2255:8094;2196:14145">
+                  <div className="content-stretch flex gap-[7.293px] items-center relative shrink-0" data-node-id="I2255:8094;2196:14146">
+                    <div className="relative shrink-0 size-[29.173px]" data-node-id="I2255:8094;2196:14147" data-name="Star outline">
+                      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgStarOutline3} />
+                    </div>
+                    <p className="[word-break:break-word] font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative shrink-0 text-[#58616a] text-[21.88px] tracking-[-0.4376px] whitespace-nowrap" data-node-id="I2255:8094;2196:14150">
+                      5.0 (7,302)
+                    </p>
+                  </div>
+                  <div className="content-stretch flex gap-[7.293px] items-center relative shrink-0" data-node-id="I2255:8094;2196:14151">
+                    <div className="relative shrink-0 size-[29.173px]" data-node-id="I2255:8094;2196:14152" data-name="icon-heart">
+                      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconHeart3} />
+                    </div>
+                    <p className="[word-break:break-word] font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative shrink-0 text-[#58616a] text-[21.88px] tracking-[-0.4376px] whitespace-nowrap" data-node-id="I2255:8094;2196:14153">
+                      47,673
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="absolute content-stretch flex flex-col gap-[25.852px] items-start left-[117px] top-[990px] w-[313.919px]" data-node-id="2255:6500" data-name="상품">
+        <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I2255:6500;2196:14124">
+          <div className="flex items-center justify-center relative shrink-0 w-full" data-node-id="I2255:6500;2196:14125">
+            <div className="-scale-y-100 flex-none w-full">
+              <div className="content-stretch flex flex-col items-start relative w-full">
+                <div className="grid-rows-[max-content] inline-grid leading-[0] place-items-start relative shrink-0 w-full" data-node-id="I2255:6500;2196:14126">
+                  <div className="col-1 flex h-[249.289px] items-center justify-center ml-0 mt-0 relative row-1 w-full" data-node-id="I2255:6500;2196:14127" style={{ containerType: "size" }}>
+                    <div className="-rotate-180 -scale-x-100 flex-none h-[100cqh] w-[100cqw]">
+                      <div className="bg-white overflow-clip relative rounded-[9.744px] size-full">
+                        <div className="absolute h-[327.895px] left-[-55.92px] right-[-67.43px] top-[-60.4px]" data-node-id="I2255:6500;2196:14128" data-name="Unknown-14 1">
+                          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                            <img alt="" className="absolute left-[-0.21%] max-w-none size-full top-[-0.14%]" src={imgUnknown146} />
+                          </div>
+                        </div>
+                        <div className="absolute contents left-[225.28px] top-[156.96px]" data-node-id="I2255:6500;2196:14129">
+                          <div className="absolute flex items-center justify-center left-[225.28px] size-[81.202px] top-[156.96px]" data-node-id="I2255:6500;2196:14130">
+                            <div className="-scale-y-100 flex-none">
+                              <div className="relative size-[81.202px]" data-name="ChatGPT 이미지 2026년 11월 24일 오후 07_07_10-1 1">
+                                <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgChatGpt2026112407071016} />
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-node-id="I2255:6500;2196:14137">
+          <div className="content-stretch flex flex-col gap-[14.773px] items-start relative shrink-0 w-full" data-node-id="I2255:6500;2196:14138">
+            <div className="[word-break:break-word] content-stretch flex flex-col font-['Pretendard:SemiBold'] gap-[14.773px] items-start leading-[1.4] not-italic relative shrink-0 w-full" data-node-id="I2255:6500;2196:14139">
+              <div className="content-stretch flex flex-col gap-[7.386px] items-start relative shrink-0 w-full" data-node-id="I2255:6500;2196:14140">
+                <p className="relative shrink-0 text-[25.852px] text-black tracking-[-0.517px] w-full" data-node-id="I2255:6500;2196:14141">
+                  MOSS VEIL 올리브 (10P)
+                </p>
+                <p className="relative shrink-0 text-[#58616a] text-[22.159px] tracking-[-0.4432px] w-full" data-node-id="I2255:6500;2196:14142">
+                  13.2mm (1Day 권장)
+                </p>
+              </div>
+              <p className="relative shrink-0 text-[25.852px] text-black tracking-[-0.517px] w-full" data-node-id="I2255:6500;2196:14143">
+                25,000원
+              </p>
+            </div>
+            <div className="content-stretch flex flex-col gap-[14.773px] items-start relative shrink-0 w-[265.908px]" data-node-id="I2255:6500;2196:14144">
+              <div className="content-stretch flex gap-[12.926px] items-center relative shrink-0 w-full" data-node-id="I2255:6500;2196:14145">
+                <div className="content-stretch flex gap-[7.386px] items-center relative shrink-0" data-node-id="I2255:6500;2196:14146">
+                  <div className="relative shrink-0 size-[29.545px]" data-node-id="I2255:6500;2196:14147" data-name="Star outline">
+                    <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgStarOutline4} />
+                  </div>
+                  <p className="[word-break:break-word] font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative shrink-0 text-[#58616a] text-[22.159px] tracking-[-0.4432px] whitespace-nowrap" data-node-id="I2255:6500;2196:14150">
+                    4.7 (1,206)
+                  </p>
+                </div>
+                <div className="content-stretch flex gap-[7.386px] items-center relative shrink-0" data-node-id="I2255:6500;2196:14151">
+                  <div className="relative shrink-0 size-[29.545px]" data-node-id="I2255:6500;2196:14152" data-name="icon-heart">
+                    <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconHeart4} />
+                  </div>
+                  <p className="[word-break:break-word] font-['Pretendard:SemiBold'] leading-[1.4] not-italic relative shrink-0 text-[#58616a] text-[22.159px] tracking-[-0.4432px] whitespace-nowrap" data-node-id="I2255:6500;2196:14153">
+                    12,673
+                  </p>
+                </div>
+              </div>
+              <div className="content-stretch flex gap-[9.233px] h-[31.392px] items-center relative shrink-0 w-[201.278px]" data-node-id="I2255:6500;2196:14154" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+These styles are contained in the design: Primary/Dark Iceblue: #3F5D83, WF Base/500: #A0ABC0, Primary/Pale Iceblue: #E2EFFF, Primary/Text Iceblue: #639CE6, Subhead_sb: Font(family: "Pretendard", style: SemiBold, size: 20, weight: 600, lineHeight: 1.399999976158142, letterSpacing: -2), Grey Scale/Black: #0F1114, Grayscale/400: #8A949E, Grayscale/600: #58616A, Primary/Light Iceblue: #C5DEFF, Sub/신제품: #E5DEFF, Grayscale/White: #FFFFFF.
+The generated code contains image and SVG URL constants, e.g. const image = 'https://www.figma.com/api/mcp/asset/550e8400-e29b-41d4-a716-446655440000.png'. These URLs are temporary download sources and expire after 7 days. Download each asset into the project with curl -L, then replace its URL in the generated code with a reference to the downloaded asset. Never use the temporary URLs as runtime image sources.

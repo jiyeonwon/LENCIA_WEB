@@ -1,0 +1,1 @@
+import {mkdir,copyFile,cp,rm} from 'node:fs/promises';await rm('dist',{recursive:true,force:true});await mkdir('dist');for(const f of ['index.html','styles.css','app.js','config.js'])await copyFile(f,'dist/'+f);await cp('assets','dist/assets',{recursive:true});console.log('Static build ready: dist/');
