@@ -19,16 +19,6 @@
   --home-cta-height: 44px;
   position: relative;
 }
-.home-page .header {height:80px;background:var(--white)}
-.home-page .header-inner {position:relative}
-.home-page .nav {
-  position:absolute;top:0;left:50%;transform:translateX(-50%);
-  width:max-content;max-width:calc(100% - 480px);height:80px;
-  padding:0;margin:0;align-items:center;justify-content:center;
-  gap:clamp(32px,3.2vw,62px);font-size:14px;font-weight:400;
-  line-height:1.4;letter-spacing:.02em;color:var(--dark);z-index:1;
-}
-.home-page .nav a {display:flex;align-items:center;min-height:44px}
 .home-page .film {width:100%;aspect-ratio:16/9;margin:0;border:0;border-radius:0;box-shadow:none}
 .home-page .film video {object-fit:contain}
 .home-lower {
@@ -45,10 +35,10 @@
 .home-page .collection-sub {font-size:16px;font-weight:400;line-height:1.5;letter-spacing:-.02em;margin-top:18px;color:var(--g600);white-space:normal}
 .home-page .collection-grid {grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter);max-width:1200px;margin:88px auto 0}
 .home-page .collection-item {min-width:0;position:relative}
-.home-page .collection-item>div {width:160px;max-width:100%;aspect-ratio:1;margin:0 auto;border-radius:0;overflow:visible;background:none}
+.home-page .collection-item>div {display:grid;place-items:center;width:160px;max-width:100%;aspect-ratio:1;margin:0 auto;border-radius:0;overflow:visible;background:none}
 .home-page .collection-item img {
-  position:static;display:block;max-width:100%;width:100%;height:auto;object-fit:contain;
-  transform:rotate(90deg) scaleY(-1);mix-blend-mode:multiply;
+  position:static;inset:auto;display:block;max-width:100%;width:100%;height:100%;aspect-ratio:1;object-fit:contain;object-position:50% 50%;
+  margin:0;transform:none;transform-origin:center;mix-blend-mode:multiply;
   mask-image:radial-gradient(ellipse closest-side at center,#000 72%,transparent 100%);
 }
 .home-page .collection-item h2 {font-size:var(--home-product-name);font-weight:400;line-height:1.4;letter-spacing:.02em;margin-top:26px;text-align:center;white-space:normal}
@@ -65,15 +55,11 @@
 .home-page .collection-button:hover svg {transform:translateX(3px)}
 .home-lower > footer {background:transparent}
 @media (max-width:1100px) and (min-width:768px) {
-  .home-page .nav {gap:24px;max-width:calc(100% - 360px);left:55%;font-size:12px}
   .home-page .collection {padding-top:80px;padding-bottom:96px}
   .home-page .collection-grid {margin-top:64px}
   .home-page .collection-item>div {width:170px}
 }
 @media (max-width:767px) {
-  .home-page .header {height:64px}
-  .home-page .logo {font-size:28px}
-  .home-page .nav {position:static;transform:none;width:calc(100% - var(--margin)*2);max-width:none;height:44px;margin:auto;gap:0;justify-content:space-between;font-size:11px;letter-spacing:0}
   .home-page .collection {padding:56px 0 72px}
   .home-page .collection-label {font-size:11px;margin-bottom:14px}
   .home-page .collection h1 {font-size:clamp(23px,6vw,30px);letter-spacing:.04em;line-height:1.35}
@@ -85,4 +71,39 @@
   .home-page .collection-item:nth-child(3)::before {display:none}
   .home-page .collection-button {margin-top:44px;font-size:13px}
   .home-lower {min-height:0}
+}
+
+/* Shared HOME-frame header: normal document flow keeps the film below it. */
+:root {
+  --header-height:111px;
+  --header-glass:rgb(226 239 255 / .82);
+  --header-blur:16px;
+  --header-nav-gap:clamp(24px,4.7916667vw,92px);
+}
+.header {
+  position:relative;height:var(--header-height);margin:0;padding:0;
+  background:var(--pale);border:0;border-radius:0;box-shadow:none;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .header {background:var(--header-glass);backdrop-filter:blur(var(--header-blur));-webkit-backdrop-filter:blur(var(--header-blur))}
+}
+.header-inner {display:grid;grid-template-columns:32.8571429% 1fr auto;align-items:center;height:100%;position:relative}
+.header .logo {font-size:48px;font-weight:200;line-height:1.4;letter-spacing:-.02em;justify-self:start}
+.header .nav {
+  position:static;transform:none;display:flex;align-items:center;justify-content:flex-start;
+  width:auto;max-width:none;height:auto;margin:0;padding:0;gap:var(--header-nav-gap);
+  font-size:16px;font-weight:500;line-height:1.5;letter-spacing:-.02em;color:var(--dark);
+}
+.header .nav a {display:flex;align-items:center;min-height:44px;white-space:nowrap}
+.header .header-actions {gap:28px;justify-self:end}
+@media (max-width:1100px) and (min-width:768px) {
+  .header-inner {grid-template-columns:26% 1fr auto}
+  .header .nav {font-size:14px;gap:24px}
+}
+@media (max-width:767px) {
+  .header {height:108px}
+  .header-inner {grid-template-columns:1fr auto;grid-template-rows:64px 44px}
+  .header .logo {font-size:28px}
+  .header .nav {grid-column:1/-1;grid-row:2;justify-content:space-between;gap:0;font-size:11px}
+  .header .header-actions {grid-column:2;grid-row:1;gap:20px}
 }
