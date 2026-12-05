@@ -56,3 +56,6 @@ npm run preview
 
 ## 검수 제한
 Figma MCP로 최신 홈 프레임과 그라데이션 속성을 확인했습니다. Chrome 데스크톱에서 영상, 컬렉션 이미지·타이포그래피·CTA를 확인했고 8개 경로의 DOM 기능 테스트와 빌드를 통과했습니다. 모바일 반응형 CSS는 적용되어 있으며 실제 모바일 기기 시각 검수는 남아 있습니다.
+
+## Store views
+Routes: `#/stores` and `#/stores/map/:id`. Both share `config.stores`, filters, details and reservation drafts. The existing header is unchanged; store views have no global footer. Three reference records are clearly marked previews with approximate coordinates. Replace them with verified records and booking URLs before accepting real reservations. See `assets/stores/README.md`. Chrome list photos and map/detail rendering were checked; DOM regression tests and build passed.
