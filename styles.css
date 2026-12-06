@@ -202,3 +202,94 @@
   .detail-copy dl {font-size:13px;grid-template-columns:100px 1fr}
   .detail-thumbs {gap:8px}
 }
+
+/* My page: account overview and connected reservation/saved-lens states. */
+.mypage-page {min-height:calc(100vh - var(--header-height));background:linear-gradient(180deg,#fff 0%,#f5f9ff 100%);color:#172d50}
+.mypage-wrap {width:calc(100% - var(--margin)*2);max-width:var(--content);margin:0 auto;padding:64px 0 112px}
+.mypage-heading {padding-bottom:48px;border-bottom:1px solid #d9e5f6}
+.mypage-heading h1 {font-family:Outfit,Pretendard,sans-serif;font-size:clamp(38px,3.6vw,54px);font-weight:200;letter-spacing:.08em;line-height:1.15;margin-top:12px}
+.mypage-heading>p:last-child {font-size:16px;color:#637b9c;margin-top:16px}
+.my-eyebrow {font-size:12px;letter-spacing:.2em;color:var(--blue);font-weight:500}
+.mypage-layout {display:grid;grid-template-columns:220px minmax(0,1fr);gap:56px;align-items:start;padding-top:48px}
+.my-sidebar {display:flex;flex-direction:column;gap:4px;position:sticky;top:28px}
+.my-side-link {min-height:48px;padding:0 16px;display:flex;align-items:center;gap:12px;color:#637b9c;font-size:14px;border-radius:7px}
+.my-side-link:hover {background:#edf4ff;color:#315582}
+.my-side-link.is-active {background:#e6f0ff;color:#315582;font-weight:600}
+.my-side-icon {width:20px;text-align:center;font-size:20px;line-height:1;font-weight:300}
+.my-content {min-width:0;max-width:920px}
+.my-profile {display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:18px;padding:28px 30px;border:1px solid #d9e5f6;border-radius:14px;background:#ffffffb8}
+.my-avatar {width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#e6f0ff;color:#5b8fda;font:200 25px Outfit,sans-serif}
+.my-profile h2 {font-size:22px;font-weight:600;margin-top:8px}
+.my-profile>div:nth-child(2)>p:last-child {font-size:13px;color:#637b9c;margin-top:3px}
+.my-outline-btn,.my-primary-btn {display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border:1px solid #b7cbe7;border-radius:5px;color:#315582;font-size:13px;font-weight:500;background:transparent}
+.my-outline-btn:hover {background:#edf4ff;border-color:var(--blue)}
+.my-primary-btn {background:var(--main);border-color:var(--main);color:#fff;cursor:pointer}
+.my-quick-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.my-quick-card {min-height:142px;padding:22px 24px;border:1px solid #d9e5f6;border-radius:12px;background:#ffffffb8;display:flex;flex-direction:column;transition:transform .2s ease,background-color .2s ease}
+.my-quick-card:hover {transform:translateY(-2px);background:#fff}
+.my-quick-icon {font-size:25px;line-height:1;color:#4c90ed}
+.my-quick-title {display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:600;color:#172d50;margin-top:18px}
+.my-quick-title b {font-size:20px;font-weight:300;color:#7893b5}
+.my-quick-card small {font-size:13px;color:#7b91af;margin-top:8px}
+.my-section {margin-top:48px}
+.my-section-head {display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.my-section-head h2 {font-size:22px;font-weight:600;margin-top:8px}
+.my-section-head>a,.my-count {font-size:13px;color:#637b9c}
+.my-section-head>a span {font-size:18px;margin-left:7px}
+.my-record,.my-care-card {min-height:92px;padding:18px 22px;display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:16px;border:1px solid #d9e5f6;border-radius:12px;background:#ffffffb8}
+.my-record-thumb {width:58px;height:58px;border-radius:8px;overflow:hidden;background:#edf3fc}
+.my-record-thumb img {width:100%;height:100%;object-fit:cover}
+.my-record-kicker {font-size:11px;color:var(--blue);letter-spacing:.08em}
+.my-record h3 {font-size:15px;font-weight:600;margin-top:6px}
+.my-record-meta {font-size:12px;color:#637b9c;margin-top:5px}
+.my-status {padding:8px 12px;border-radius:999px;background:#e6f0ff;color:#4c90ed;font-size:12px;white-space:nowrap}
+.my-empty {padding:28px 24px;border:1px solid #d9e5f6;border-radius:12px;background:#ffffffb8;color:#637b9c}
+.my-empty h3 {font-size:15px;font-weight:500;color:#315582}
+.my-empty p {font-size:13px;margin-top:7px}
+.my-empty .my-outline-btn {margin-top:18px}
+.my-like-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.my-like-card {min-width:0;color:#172d50}
+.my-like-card .product-photo {aspect-ratio:1.35;border-radius:9px;background:#edf3fc;overflow:hidden;position:relative}
+.my-like-card .product-photo .eye {width:100%;height:100%;object-fit:cover;position:absolute;left:0;top:0}
+.my-like-card .product-photo .lens {position:absolute;width:24%;right:4%;bottom:6%}
+.my-like-card .product-favorite,.my-like-card .puscon-mark {display:none}
+.my-like-card>span {display:block;font-size:14px;font-weight:500;margin-top:12px}
+.my-like-card>small {display:block;font-size:12px;color:#637b9c;margin-top:5px}
+.my-settings {display:grid;gap:18px;padding:24px;border:1px solid #d9e5f6;border-radius:12px;background:#ffffffb8}
+.my-settings label {display:grid;gap:8px;font-size:13px;color:#315582}
+.my-settings input:not([type=checkbox]) {height:46px;border:1px solid #b7cbe7;border-radius:5px;padding:0 13px;font-size:14px;color:#172d50}
+.my-settings .my-check {display:flex;align-items:center;gap:9px;display:flex}
+.my-settings .my-check input {width:16px;height:16px}
+.my-settings .my-primary-btn {justify-self:start;margin-top:4px}
+.my-care-card {grid-template-columns:1fr 1fr auto}
+.my-care-card strong {font-size:13px;font-weight:500;color:#315582}
+.my-care-card p {font-size:13px;color:#637b9c;margin-top:7px}
+@media (max-width:900px) and (min-width:768px) {
+  .mypage-layout {gap:32px;grid-template-columns:190px minmax(0,1fr)}
+}
+@media (max-width:767px) {
+  .mypage-wrap {width:calc(100% - 48px);padding:34px 0 64px}
+  .mypage-heading {padding-bottom:30px}
+  .mypage-heading h1 {font-size:34px}
+  .mypage-heading>p:last-child {font-size:14px}
+  .mypage-layout {display:block;padding-top:26px}
+  .my-sidebar {position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:24px}
+  .my-side-link {min-height:42px;padding:0 10px;font-size:12px;gap:7px}
+  .my-side-icon {font-size:17px;width:17px}
+  .my-profile {grid-template-columns:48px 1fr;gap:12px;padding:20px}
+  .my-avatar {width:48px;height:48px;font-size:20px}
+  .my-profile h2 {font-size:18px}
+  .my-profile .my-outline-btn {grid-column:1/-1;width:100%}
+  .my-quick-grid {gap:10px}
+  .my-quick-card {min-height:130px;padding:17px}
+  .my-quick-title {font-size:14px;margin-top:14px}
+  .my-quick-card small {font-size:11px}
+  .my-section {margin-top:34px}
+  .my-section-head h2 {font-size:19px}
+  .my-record {grid-template-columns:48px 1fr;gap:11px;padding:14px}
+  .my-record-thumb {width:48px;height:48px}
+  .my-status {grid-column:2;justify-self:start}
+  .my-like-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}
+  .my-care-card {grid-template-columns:1fr;gap:18px}
+  .my-care-card .my-outline-btn {width:100%}
+}
