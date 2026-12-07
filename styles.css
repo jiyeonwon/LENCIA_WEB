@@ -470,3 +470,27 @@
   .home-page .footer-info-title {margin-bottom:10px}
   .home-page .legal {margin-top:32px;padding-bottom:32px}
 }
+
+/* Shared page title: SHOP is the source for typography, rhythm, and rule. */
+:root {--page-title-ink:#172d50;--page-title-line:#d9e5f6}
+.page-title {padding-bottom:42px;border-bottom:1px solid var(--page-title-line);color:var(--page-title-ink);text-align:left}
+.page-title-copy {max-width:720px}
+.page-title-label {margin:0 0 14px;color:var(--blue);font-family:Pretendard,Arial,sans-serif;font-size:13px;font-weight:500;line-height:1.4;letter-spacing:.2em}
+.page-title h1 {margin:0;color:var(--page-title-ink);font-family:Outfit,Pretendard,sans-serif;font-size:clamp(36px,3.2vw,48px);font-weight:200;line-height:1.15;letter-spacing:.08em}
+.page-title-subtitle {margin:18px 0 0;color:var(--g600);font-family:Pretendard,Arial,sans-serif;font-size:16px;font-weight:400;line-height:1.4;letter-spacing:-.02em}
+.page-title--no-subtitle .page-title-copy::after {content:"";display:block;height:40.4px}
+.shop-main .filters {margin-top:0;border-top:0}
+.tryon-page .page-title-wrap {padding-top:56px}
+.tryon-wrap {padding-top:0}
+.mypage-wrap {padding-top:56px}
+.about {padding-top:56px}
+@media (max-width:767px) {
+  .page-title {padding-bottom:28px}
+  .page-title h1 {font-size:32px}
+  .page-title-subtitle {font-size:14px;margin-top:12px}
+  .page-title--no-subtitle .page-title-copy::after {height:31.6px}
+  .shop-main .filters {margin-top:0;border-top:0}
+  .tryon-page .page-title-wrap {padding-top:28px}
+  .tryon-wrap {padding-top:0}
+  .mypage-wrap,.about {padding-top:28px}
+}
