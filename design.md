@@ -136,6 +136,12 @@ SHOP, TRY ON, STORES(목록·지도), ABOUT, MY PAGE의 헤더 아래 제목 영
 - 프로필·퀵 메뉴·기록 카드: 투명 화이트 surface, 1px `#D9E5F6` 테두리, radius 12~14px, 과도한 그림자 없음.
 - 본문 위계: 섹션 제목 22px/600, 카드 제목 15~16px/500~600, 보조 정보 12~13px/400. 상태 pill은 radius 999px와 `#E6F0FF` 배경을 사용한다.
 - 데이터 연동: `lencia-likes` localStorage의 찜 목록과 `lencia-reservation` sessionStorage의 예약 선택값을 마이페이지에서 읽는다. 데이터가 없을 때는 CTA를 포함한 빈 상태를 표시하며 구매 내역은 실제 서버 데이터가 없음을 전제로 비워 둔다.
+
+### 렌즈 관리 및 교체일 알림
+- 마이페이지의 LENS CARE 카드는 기존 AMBER GLOW 브라운 상품 이미지와 그래픽 직경 13.2mm를 사용한다. 교체 주기는 상품 상세에 표시된 `1Day 권장`을 따른다. 시연용 교체 예정일은 첫 방문일에서 3일 뒤로 저장하며, 팝업에서 날짜를 변경할 수 있다.
+- 카드: 기존 마이페이지 surface `#ffffffb8`, 1px `#D9E5F6` 테두리, 12px radius, 상품·예정일·주기·알림 버튼 가로 정렬. 정보 사이 1px 구분선, 하단 안내는 `#E6F0FF` 배경을 쓴다. 모바일은 정보 영역을 두 열로 정리한다.
+- 알림 팝업: 검색 팝업의 반투명 화이트/아이시 블루 배경, blur 24px, radius 16px, 테두리·그림자·dimmed overlay를 그대로 공유한다. 화면 중앙 정렬, 내부 좌측 정렬. 제목 26px/500, 주요 문구 18px/500, 보조 문구 14px/400, CTA 44px 높이.
+- 날짜·알림 ON/OFF·해당 예정일의 자동 노출 이력은 `lencia-lens-care-v1`에 저장한다. 알림이 켜져 있으면 D-3부터 D-Day까지 같은 예정일에 한 번 자동 노출하며, 카드 버튼을 통한 수동 열기는 계속 허용한다. 날짜와 남은 일수에 따라 문구를 갱신한다.
 - 마이페이지 사이드바 아이콘: Figma 웹 Design System의 벡터 레이어를 SVG로 추출해 `assets/icons/my-home.svg`, `my-calendar.svg`, `my-shopping-bag.svg`, `my-heart.svg`, `my-settings.svg`에 저장했다. 원본 SVG는 CSS mask로 사용해 현재 웹의 기본/Active 텍스트 컬러를 그대로 상속한다.
 
 ## 2026-12-07 가상 피팅(TRY ON)

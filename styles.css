@@ -494,3 +494,74 @@
   .tryon-wrap {padding-top:0}
   .mypage-wrap,.about {padding-top:28px}
 }
+
+/* Lens care keeps the existing My Page card system and search dialog glass. */
+.my-care-card.lens-care-card {min-height:0;padding:24px;display:grid;grid-template-columns:minmax(260px,1.4fr) minmax(150px,.8fr) minmax(130px,.65fr) auto;column-gap:20px;row-gap:22px;align-items:center}
+.lens-care-product {display:flex;align-items:center;gap:16px;min-width:0}
+.lens-care-product-image {width:84px;height:84px;flex:0 0 84px;border:1px solid #d9e5f6;border-radius:50%;display:grid;place-items:center;background:#f6f9ff;overflow:hidden}
+.lens-care-product-image img {width:100%;height:100%;object-fit:contain}
+.lens-care-badge {display:inline-block;padding:3px 9px;border-radius:999px;background:#e6f0ff;color:#4c90ed;font-size:11px;font-weight:500}
+.lens-care-product h3 {margin-top:7px;font-size:16px;font-weight:600;line-height:1.3;color:#172d50}
+.lens-care-product p {margin-top:4px;font-size:12px;color:#637b9c}
+.lens-care-fact {min-height:66px;padding-left:18px;border-left:1px solid #d9e5f6;display:flex;align-items:center;gap:10px;color:#315582}
+.lens-care-fact>div {display:flex;flex-direction:column;gap:7px;min-width:0}
+.lens-care-fact span:not(.lens-care-calendar) {font-size:12px;font-weight:500;white-space:nowrap}
+.lens-care-fact time,.lens-care-fact strong {font-size:14px;font-weight:500;line-height:1.3;white-space:nowrap;color:#315582}
+.lens-care-fact time {color:#4c90ed}
+.lens-care-calendar {display:block;flex:0 0 17px;width:17px;height:19px;background:currentColor;-webkit-mask:url('assets/icons/my-calendar.svg') center/contain no-repeat;mask:url('assets/icons/my-calendar.svg') center/contain no-repeat}
+.lens-care-icon {display:block;flex:0 0 17px;width:17px;height:17px;color:currentColor}
+.lens-care-open {gap:7px;white-space:nowrap}
+.lens-care-notice {grid-column:1/-1;margin:0;padding:10px 14px;display:flex;align-items:center;gap:9px;border-radius:5px;background:#e6f0ff;color:#315582;font-size:12px}
+.lens-care-notice .lens-care-icon {color:#4c90ed}
+#dialog.search-dialog.care-dialog {position:fixed;inset:0;margin:auto;width:min(620px,calc(100vw - 32px));height:max-content;max-height:calc(100dvh - 32px);padding:44px 42px 36px;text-align:left}
+.lens-care-dialog-body h2 {margin:0;font-size:26px;font-weight:500;line-height:1.35;color:#172d50}
+.lens-care-dialog-message {margin-top:18px;font-size:18px;font-weight:500;line-height:1.4;color:#172d50}
+.lens-care-dialog-subtitle {margin-top:5px;font-size:14px;font-weight:400;line-height:1.5;color:#637b9c}
+.lens-care-dialog-product {margin-top:26px;padding:14px 18px;display:flex;align-items:center;gap:16px;border:1px solid #d9e5f6;border-radius:8px;background:rgba(255,255,255,.38)}
+.lens-care-dialog-product img {width:68px;height:68px;object-fit:contain;flex:none}
+.lens-care-dialog-product strong {font-size:16px;font-weight:600;color:#172d50}
+.lens-care-dialog-product p {margin-top:5px;font-size:12px;color:#637b9c}
+.lens-care-dialog-product p span {margin:0 7px;color:#b7cbe7}
+.lens-care-dialog-settings {margin-top:26px;padding-bottom:25px;border-bottom:1px solid #d9e5f6;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.lens-care-dialog-date,.lens-care-dialog-toggle {position:relative;min-height:52px;display:flex;align-items:flex-start;gap:10px;color:#315582}
+.lens-care-dialog-date>span:nth-child(2),.lens-care-dialog-toggle>span:nth-child(2) {display:flex;flex-direction:column;gap:7px;min-width:0}
+.lens-care-dialog-date>span:nth-child(2)>span,.lens-care-dialog-toggle>span:nth-child(2)>span:first-child {font-size:13px;font-weight:500}
+.lens-care-dialog-date time {color:#4c90ed;font-size:14px;font-weight:500;white-space:nowrap}
+.lens-care-dialog-date input {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.lens-care-dialog-date:has(input:focus-visible) {outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.lens-care-dialog-toggle {border-left:1px solid #d9e5f6;padding-left:18px;align-items:flex-start}
+.lens-care-dialog-toggle>span:nth-child(2)>span:last-child {font-size:12px;color:#637b9c}
+.lens-care-dialog-toggle input {position:absolute;width:1px;height:1px;opacity:0}
+.lens-care-switch {margin-left:auto;position:relative;display:block;width:40px;height:23px;flex:0 0 40px;border-radius:999px;background:#b7cbe7;cursor:pointer;transition:background-color .16s}
+.lens-care-switch::after {content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:transform .16s}
+.lens-care-dialog-toggle input:checked+.lens-care-switch {background:var(--main)}
+.lens-care-dialog-toggle input:checked+.lens-care-switch::after {transform:translateX(17px)}
+.lens-care-dialog-toggle:has(input:focus-visible) {outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.lens-care-dialog-actions {margin-top:24px;display:grid;grid-template-columns:1fr 1.45fr;gap:10px}
+.lens-care-dialog-actions .my-outline-btn,.lens-care-dialog-actions .my-primary-btn {min-height:44px}
+.lens-care-dialog-actions .my-primary-btn {gap:10px}
+@media (max-width:1100px) {
+  .my-care-card.lens-care-card {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lens-care-product {grid-column:1/-1}
+  .lens-care-fact:not(.lens-care-cycle) {padding-left:0;border-left:0}
+  .lens-care-cycle {grid-column:2;border-left:1px solid #d9e5f6}
+  .lens-care-open {grid-column:1/-1;grid-row:auto;justify-self:start}
+}
+@media (max-width:767px) {
+  .my-care-card.lens-care-card {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:18px}
+  .lens-care-product {grid-column:1/-1}
+  .lens-care-fact {min-height:52px;padding-left:0;border-left:0}
+  .lens-care-cycle {grid-column:auto;border-left:1px solid #d9e5f6;padding-left:14px}
+  .lens-care-open {grid-column:1/-1;grid-row:auto;width:100%}
+  .lens-care-notice {grid-column:1/-1}
+}
+@media (max-width:600px) {
+  #dialog.search-dialog.care-dialog {padding:48px 22px 26px}
+  .lens-care-dialog-body h2 {font-size:23px}
+  .lens-care-dialog-message {font-size:16px}
+  .lens-care-dialog-product {margin-top:22px;padding:11px}
+  .lens-care-dialog-product img {width:58px;height:58px}
+  .lens-care-dialog-settings {grid-template-columns:1fr;gap:16px}
+  .lens-care-dialog-toggle {padding:16px 0 0;border-left:0;border-top:1px solid #d9e5f6}
+  .lens-care-dialog-actions {grid-template-columns:1fr 1.3fr}
+}
