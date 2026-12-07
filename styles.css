@@ -421,38 +421,52 @@
 }
 
 /* Home footer information and translucent social buttons. */
+.home-page footer {min-height:0;padding-top:56px}
+.home-page .footer-links {font-size:16px;font-weight:500}
 .home-page .footer-middle {
   display:grid;
-  grid-template-columns:280px minmax(0,1fr) auto;
-  column-gap:clamp(56px,7vw,112px);
+  grid-template-columns:260px minmax(0,1fr) auto;
+  column-gap:clamp(48px,5vw,88px);
   align-items:start;
+  margin-top:46px;
 }
 .home-page .footer-middle>.footer-info:first-child {width:auto}
 .home-page .footer-info {min-width:0;text-align:left}
 .home-page .footer-info-title {
-  margin:0 0 16px;
+  margin:0 0 12px;
   color:var(--dark);
   font-size:inherit;
   font-weight:600;
   line-height:1.5;
   letter-spacing:inherit;
 }
-.home-page .footer-details {line-height:1.8;letter-spacing:inherit}
+.home-page .footer-details {line-height:1.7;letter-spacing:inherit}
 .home-page .footer-details p+p {margin-top:0}
-.home-page .footer-middle .social {margin-left:0;justify-self:end}
+.home-page .footer-middle .social {margin-left:0;justify-self:end;gap:24px}
 .home-page .social>a,.home-page .social>button {
+  width:58px;height:58px;
   background:rgba(255,255,255,.42);
   border:1px solid rgba(255,255,255,.72);
   -webkit-backdrop-filter:blur(12px);
   backdrop-filter:blur(12px);
 }
+.home-page .social>a>img {width:30px;height:30px}
+.home-page .instagram {width:27px;height:27px;border-width:2px;border-radius:8px}
+.home-page .ig-dot {width:2px;height:2px;left:17px;top:2px}
+.home-page .ig-ring {width:16px;height:16px;left:4px;top:4px}
 .home-page .social>a:hover,.home-page .social>button:hover {background:rgba(255,255,255,.7)}
+.home-page .legal {margin-top:64px;padding-bottom:48px}
 @media (max-width:1100px) {
-  .home-page .footer-middle {grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
+  .home-page .footer-middle {grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
   .home-page .footer-middle .social {grid-column:1/-1}
 }
 @media (max-width:767px) {
-  .home-page .footer-middle {grid-template-columns:1fr;gap:24px}
-  .home-page .footer-middle .social {grid-column:auto;justify-self:start}
-  .home-page .footer-info-title {margin-bottom:12px}
+  .home-page footer {padding-top:32px}
+  .home-page .footer-links {font-size:12px}
+  .home-page .footer-middle {grid-template-columns:1fr;gap:22px;margin-top:30px}
+  .home-page .footer-middle .social {grid-column:auto;justify-self:start;gap:12px}
+  .home-page .social>a,.home-page .social>button {width:42px;height:42px}
+  .home-page .social>a>img {width:23px;height:23px}
+  .home-page .footer-info-title {margin-bottom:10px}
+  .home-page .legal {margin-top:32px;padding-bottom:32px}
 }
