@@ -25,7 +25,8 @@ function mypage(view='home'){
   let reservation=null;try{reservation=JSON.parse(sessionStorage.getItem('lencia-reservation')||'null')}catch{}
   const nav=[['home','마이페이지','내 계정과 렌즈 상태를 한눈에 확인하세요.'],['reservations','예약 내역','매장 방문 예약을 확인하세요.'],['orders','구매 내역','구매한 렌즈 정보를 확인하세요.'],['likes','찜한 제품','관심 있는 렌즈를 모아보세요.'],['settings','계정 설정','개인정보와 알림을 관리하세요.']];
   const icons={home:'⌂',reservations:'▣',orders:'◇',likes:'♡',settings:'⚙'};
-  const side=nav.map(([id,label])=>`<a class="my-side-link ${view===id?'is-active':''}" href="#/mypage/${id}" aria-current="${view===id?'page':'false'}"><span class="my-side-icon" aria-hidden="true">${icons[id]}</span><span>${label}</span></a>`).join('');
+  const sidebarIcon=id=>`<span class="my-side-icon my-side-icon-${id}" aria-hidden="true"></span>`;
+  const side=nav.map(([id,label])=>`<a class="my-side-link ${view===id?'is-active':''}" href="#/mypage/${id}" aria-current="${view===id?'page':'false'}">${sidebarIcon(id)}<span>${label}</span></a>`).join('');
   const product=reservation&&products.find(p=>p.id===reservation.product);
   const bookedStore=reservation&&config.stores.find(s=>s.id===reservation.store);
   const empty=(title,copy,href,label)=>`<div class="my-empty"><h3>${title}</h3><p>${copy}</p>${href?`<a class="my-outline-btn" href="${href}">${label}</a>`:''}</div>`;

@@ -215,7 +215,12 @@
 .my-side-link {min-height:48px;padding:0 16px;display:flex;align-items:center;gap:12px;color:#637b9c;font-size:14px;border-radius:7px}
 .my-side-link:hover {background:#edf4ff;color:#315582}
 .my-side-link.is-active {background:#e6f0ff;color:#315582;font-weight:600}
-.my-side-icon {width:20px;text-align:center;font-size:20px;line-height:1;font-weight:300}
+.my-side-icon {width:24px;height:24px;display:block;flex:0 0 24px;background:currentColor;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:contain;mask-size:contain;font-size:0}
+.my-side-icon-home {-webkit-mask-image:url('assets/icons/my-home.svg');mask-image:url('assets/icons/my-home.svg')}
+.my-side-icon-reservations {-webkit-mask-image:url('assets/icons/my-calendar.svg');mask-image:url('assets/icons/my-calendar.svg')}
+.my-side-icon-orders {-webkit-mask-image:url('assets/icons/my-shopping-bag.svg');mask-image:url('assets/icons/my-shopping-bag.svg')}
+.my-side-icon-likes {-webkit-mask-image:url('assets/icons/my-heart.svg');mask-image:url('assets/icons/my-heart.svg')}
+.my-side-icon-settings {-webkit-mask-image:url('assets/icons/my-settings.svg');mask-image:url('assets/icons/my-settings.svg')}
 .my-content {min-width:0;max-width:920px}
 .my-profile {display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:18px;padding:28px 30px;border:1px solid #d9e5f6;border-radius:14px;background:#ffffffb8}
 .my-avatar {width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#e6f0ff;color:#5b8fda;font:200 25px Outfit,sans-serif}
@@ -275,7 +280,7 @@
   .mypage-layout {display:block;padding-top:26px}
   .my-sidebar {position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:24px}
   .my-side-link {min-height:42px;padding:0 10px;font-size:12px;gap:7px}
-  .my-side-icon {font-size:17px;width:17px}
+  .my-side-icon {width:20px;height:20px;flex-basis:20px}
   .my-profile {grid-template-columns:48px 1fr;gap:12px;padding:20px}
   .my-avatar {width:48px;height:48px;font-size:20px}
   .my-profile h2 {font-size:18px}

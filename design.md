@@ -127,3 +127,4 @@ Typo 장표의 Title 24, Heading 20, Subhead 16 및 '-0.2%' 설명은 실제 스
 - 프로필·퀵 메뉴·기록 카드: 투명 화이트 surface, 1px `#D9E5F6` 테두리, radius 12~14px, 과도한 그림자 없음.
 - 본문 위계: 섹션 제목 22px/600, 카드 제목 15~16px/500~600, 보조 정보 12~13px/400. 상태 pill은 radius 999px와 `#E6F0FF` 배경을 사용한다.
 - 데이터 연동: `lencia-likes` localStorage의 찜 목록과 `lencia-reservation` sessionStorage의 예약 선택값을 마이페이지에서 읽는다. 데이터가 없을 때는 CTA를 포함한 빈 상태를 표시하며 구매 내역은 실제 서버 데이터가 없음을 전제로 비워 둔다.
+- 마이페이지 사이드바 아이콘: Figma 웹 Design System의 벡터 레이어를 SVG로 추출해 `assets/icons/my-home.svg`, `my-calendar.svg`, `my-shopping-bag.svg`, `my-heart.svg`, `my-settings.svg`에 저장했다. 원본 SVG는 CSS mask로 사용해 현재 웹의 기본/Active 텍스트 컬러를 그대로 상속한다.
