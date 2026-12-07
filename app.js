@@ -86,18 +86,18 @@ function setTryOnLens(id){const p=products.find(item=>item.id===id)||products[0]
 const TRYON_IRIS_GROUPS=[[468,469,470,471,472],[473,474,475,476,477]];
 const TRYON_EYE_CONTOURS=[[33,7,163,144,145,153,154,155,133,173,157,158,159,160,161,246],[362,382,381,380,374,373,390,249,263,466,388,387,386,385,384,398]];
 const TRYON_LENS_TUNING={
-  glacier:{scale:1.12,opacity:.56,saturation:.85,brightness:1.04,patternStrength:.44,color:'#8fa9bd'},
-  haze:{scale:1.12,opacity:.57,saturation:.9,brightness:1.03,patternStrength:.42,color:'#a89bbd'},
-  amber:{scale:1.13,opacity:.52,saturation:.78,brightness:.98,patternStrength:.46,color:'#a5764f'},
-  coco:{scale:1.12,opacity:.5,saturation:.7,brightness:.95,patternStrength:.4,color:'#7c6357'},
+  glacier:{scale:1.12,opacity:.72,saturation:.84,brightness:1.04,patternStrength:.34,neutralization:.74,lift:.095,color:'#8fa9bd'},
+  haze:{scale:1.12,opacity:.7,saturation:.88,brightness:1.02,patternStrength:.33,neutralization:.7,lift:.085,color:'#a89bbd'},
+  amber:{scale:1.13,opacity:.64,saturation:.72,brightness:.98,patternStrength:.39,neutralization:.58,lift:.065,color:'#a5764f'},
+  coco:{scale:1.12,opacity:.57,saturation:.61,brightness:.96,patternStrength:.36,neutralization:.43,lift:.04,color:'#7c6357'},
   dusk:{scale:1.1,opacity:.45,saturation:.6,brightness:.82,patternStrength:.5,color:'#46505a'},
-  moss:{scale:1.13,opacity:.53,saturation:.82,brightness:.96,patternStrength:.45,color:'#82936c'}
+  moss:{scale:1.13,opacity:.67,saturation:.76,brightness:.99,patternStrength:.38,neutralization:.64,lift:.075,color:'#82936c'}
 };
 const TRYON_DEFAULT_IRIS_CALIBRATION=[{useContourCenter:true,radiusX:.0255,radiusY:.023},{useContourCenter:true,radiusX:.0255,radiusY:.023}];
 const tryOnDebugEnabled=()=>new URLSearchParams(location.search).has('tryonDebug')||location.hash.includes('tryonDebug');
 const tryOnSmooth=(edge0,edge1,value)=>{const t=Math.max(0,Math.min(1,(value-edge0)/(edge1-edge0)));return t*t*(3-2*t)};
 function tryOnHexColor(value){const hex=value.replace('#','');return [0,2,4].map(index=>parseInt(hex.slice(index,index+2),16)/255)}
-function tryOnBuildLensTexture(image,id){if(!image?.naturalWidth)return null;const cached=tryOnTextureCache.get(id);if(cached)return cached;const size=512,source=document.createElement('canvas');source.width=source.height=size;const sourceContext=source.getContext('2d',{willReadFrequently:true});sourceContext.drawImage(image,0,0,size,size);const sourcePixels=sourceContext.getImageData(0,0,size,size).data;const output=new Uint8ClampedArray(size*size*4);const half=size/2;for(let y=0;y<size;y++){for(let x=0;x<size;x++){const dx=(x-half)/half,dy=(y-half)/half,r=Math.hypot(dx,dy);if(r>=1)continue;const angle=Math.atan2(dy,dx);const sampleRadius=.32+Math.min(r,1)*.38;const sx=Math.max(0,Math.min(size-1,Math.round(half+Math.cos(angle)*sampleRadius*half)));const sy=Math.max(0,Math.min(size-1,Math.round(half+Math.sin(angle)*sampleRadius*half)));const from=(sy*size+sx)*4,to=(y*size+x)*4;for(let channel=0;channel<3;channel++)output[to+channel]=sourcePixels[from+channel];output[to+3]=Math.round(255*tryOnSmooth(.24,.34,r)*(1-tryOnSmooth(.93,1,r)))}}const texture={width:size,height:size,data:output};tryOnTextureCache.set(id,texture);return texture}
+function tryOnBuildLensTexture(image,id){if(!image?.naturalWidth)return null;const cached=tryOnTextureCache.get(id);if(cached)return cached;const size=512,source=document.createElement('canvas');source.width=source.height=size;const sourceContext=source.getContext('2d',{willReadFrequently:true});sourceContext.drawImage(image,0,0,size,size);const sourcePixels=sourceContext.getImageData(0,0,size,size).data;const output=new Uint8ClampedArray(size*size*4),radialSums=new Float64Array(64),radialCounts=new Uint32Array(64);const half=size/2;for(let y=0;y<size;y++){for(let x=0;x<size;x++){const dx=(x-half)/half,dy=(y-half)/half,r=Math.hypot(dx,dy);if(r>=1)continue;const angle=Math.atan2(dy,dx);const sampleRadius=.32+Math.min(r,1)*.38;const sx=Math.max(0,Math.min(size-1,Math.round(half+Math.cos(angle)*sampleRadius*half)));const sy=Math.max(0,Math.min(size-1,Math.round(half+Math.sin(angle)*sampleRadius*half)));const from=(sy*size+sx)*4,to=(y*size+x)*4;for(let channel=0;channel<3;channel++)output[to+channel]=sourcePixels[from+channel];output[to+3]=Math.round(255*tryOnSmooth(.24,.34,r)*(1-tryOnSmooth(.93,1,r)));const bucket=Math.min(63,Math.floor(r*64));radialSums[bucket]+=(output[to]*.2126+output[to+1]*.7152+output[to+2]*.0722)/255;radialCounts[bucket]++}}const radialMean=Float32Array.from(radialSums,(sum,index)=>radialCounts[index]?sum/radialCounts[index]:.5);const texture={width:size,height:size,data:output,radialMean};tryOnTextureCache.set(id,texture);return texture}
 function tryOnCropTransform(imageWidth,imageHeight,stageWidth,stageHeight){const scale=Math.max(stageWidth/imageWidth,stageHeight/imageHeight);const renderedWidth=imageWidth*scale,renderedHeight=imageHeight*scale;return {scale,offsetX:(stageWidth-renderedWidth)/2,offsetY:(stageHeight-renderedHeight)/2}}
 function tryOnMapPoint(point,transform,imageWidth,imageHeight){return {x:point.x*imageWidth*transform.scale+transform.offsetX,y:point.y*imageHeight*transform.scale+transform.offsetY}}
 function tryOnFacePose(landmarks){const p=index=>landmarks[index];const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);const leftEye=p(33),rightEye=p(263),nose=p(1),forehead=p(10),chin=p(152),leftCheek=p(234),rightCheek=p(454);if(!leftEye||!rightEye||!nose||!forehead||!chin)return {yaw:0,pitch:0,roll:0};const eyeCenterX=(leftEye.x+rightEye.x)/2,eyeLineY=(leftEye.y+rightEye.y)/2,faceWidth=distance(leftCheek||leftEye,rightCheek||rightEye)||.5,faceHeight=distance(forehead,chin)||.8;const yaw=Math.max(-.85,Math.min(.85,(nose.x-eyeCenterX)/faceWidth*2.1));const pitch=Math.max(-.7,Math.min(.7,((nose.y-eyeLineY)/faceHeight-.18)*3.1));const roll=Math.atan2(rightEye.y-leftEye.y,rightEye.x-leftEye.x);return {yaw,pitch,roll}}
@@ -114,6 +114,7 @@ function tryOnBlendEye(ctx,stat,texture,tuning,pixelRatio){
   const eyeMask=maskContext.getImageData(0,0,mask.width,mask.height).data;
   const patch=ctx.getImageData(left,top,mask.width,mask.height),pixels=patch.data;
   const [red,green,blue]=tryOnHexColor(tuning.color),target=[red,green,blue];
+  const targetLuma=red*.2126+green*.7152+blue*.0722;
   const cosine=Math.cos(stat.angle),sine=Math.sin(stat.angle),size=texture.width;
   for(let y=0;y<mask.height;y++)for(let x=0;x<mask.width;x++){
     const i=(y*mask.width+x)*4;if(!eyeMask[i+3])continue;
@@ -128,11 +129,25 @@ function tryOnBlendEye(ctx,stat,texture,tuning,pixelRatio){
     const sourceLuma=source[0]*.2126+source[1]*.7152+source[2]*.0722;
     const highlight=1-tryOnSmooth(.42,.8,originalLuma)*.88;
     const alpha=coverage*(eyeMask[i+3]/255)*tuning.opacity*highlight;
-    const shade=Math.max(.58,Math.min(1.12,.74+originalLuma*.65))*tuning.brightness;
+    if(tryOnLensId==='dusk'){
+      const shade=Math.max(.58,Math.min(1.12,.74+originalLuma*.65))*tuning.brightness;
+      for(let channel=0;channel<3;channel++){
+        const pattern=(source[channel]-sourceLuma)*tuning.saturation+(Math.min(sourceLuma,.72)-.53)*.65;
+        const color=Math.max(0,Math.min(1,target[channel]*shade+pattern*tuning.patternStrength));
+        pixels[i+channel]=Math.round((original[channel]*(1-alpha)+color*alpha)*255);
+      }
+      continue;
+    }
+    const radial=tryOnSmooth(.3,.52,r)*(1-tryOnSmooth(.82,1,r)*.22);
+    const naturalAlpha=alpha*radial;
+    const bucket=Math.min(63,Math.floor(r*64));
+    const streak=Math.max(-.16,Math.min(.16,sourceLuma-texture.radialMean[bucket]));
     for(let channel=0;channel<3;channel++){
-      const pattern=(source[channel]-sourceLuma)*tuning.saturation+(Math.min(sourceLuma,.72)-.53)*.65;
-      const color=Math.max(0,Math.min(1,target[channel]*shade+pattern*tuning.patternStrength));
-      pixels[i+channel]=Math.round((original[channel]*(1-alpha)+color*alpha)*255);
+      const originalDetail=original[channel]-originalLuma;
+      const productChroma=(target[channel]-targetLuma)*tuning.saturation*1.35;
+      const productPattern=((source[channel]-sourceLuma)*.42+streak*.7)*tuning.patternStrength;
+      const recolored=Math.max(0,Math.min(1,originalLuma+originalDetail*(1-tuning.neutralization)+productChroma+productPattern+tuning.lift*tuning.brightness));
+      pixels[i+channel]=Math.round((original[channel]*(1-naturalAlpha)+recolored*naturalAlpha)*255);
     }
   }
   ctx.putImageData(patch,left,top);
