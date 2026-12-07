@@ -128,3 +128,12 @@ Typo 장표의 Title 24, Heading 20, Subhead 16 및 '-0.2%' 설명은 실제 스
 - 본문 위계: 섹션 제목 22px/600, 카드 제목 15~16px/500~600, 보조 정보 12~13px/400. 상태 pill은 radius 999px와 `#E6F0FF` 배경을 사용한다.
 - 데이터 연동: `lencia-likes` localStorage의 찜 목록과 `lencia-reservation` sessionStorage의 예약 선택값을 마이페이지에서 읽는다. 데이터가 없을 때는 CTA를 포함한 빈 상태를 표시하며 구매 내역은 실제 서버 데이터가 없음을 전제로 비워 둔다.
 - 마이페이지 사이드바 아이콘: Figma 웹 Design System의 벡터 레이어를 SVG로 추출해 `assets/icons/my-home.svg`, `my-calendar.svg`, `my-shopping-bag.svg`, `my-heart.svg`, `my-settings.svg`에 저장했다. 원본 SVG는 CSS mask로 사용해 현재 웹의 기본/Active 텍스트 컬러를 그대로 상속한다.
+
+## 2026-12-07 가상 피팅(TRY ON)
+TRY ON은 SHOP과 동일한 Pretendard/Outfit 타이포그래피와 아이시 블루 토큰을 사용하며, 공통 헤더 아래 배너 없이 제목과 작업 영역을 바로 노출한다.
+- 데스크톱 작업 그리드: 좌측 미리보기 `1.08fr`, 우측 렌즈 선택 `0.92fr`, 간격34px, 콘텐츠 최대1280px.
+- 미리보기: 4:5 모델/카메라 프레임, 1px `#D9E5F6` 테두리, 14px 모서리. 모델 이미지에는 기존 `1-imgUnknown372.png`를 사용하고 선택 렌즈 PNG를 눈 위치에 오버레이한다.
+- 전후 비교: range 입력과 중앙 divider로 0~100% 클립 영역을 조정하며, 적용 전후 토글·확대·전체 화면·PNG 저장·공유 기능을 제공한다.
+- 렌즈 선택: 기존 상품 데이터 6개를 3열×2행으로 표시하고 선택 상태는 `#8BBEFF` 외곽선과 `#EDF5FF` 배경으로 구분한다. 상품명 12px/500, 그래픽 직경 11px/400.
+- 카메라: `getUserMedia`로 스트림을 연결하고 MediaPipe Face Landmarker를 선택적으로 로드해 홍채 주변 위치를 추적한다. CDN·권한·환경을 사용할 수 없으면 기본 눈 위치 오버레이와 모델 이미지 모드로 안전하게 대체한다.
+- TRY ON에는 글로벌 푸터를 렌더하지 않으며, 상품 상세 및 매장 구매 예약 링크는 선택한 상품 ID를 유지한다.
