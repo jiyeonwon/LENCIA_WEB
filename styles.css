@@ -419,3 +419,40 @@
 @media (prefers-reduced-motion:reduce) {
   #dialog.search-dialog,#dialog.search-dialog::backdrop {animation:none}
 }
+
+/* Home footer information and translucent social buttons. */
+.home-page .footer-middle {
+  display:grid;
+  grid-template-columns:280px minmax(0,1fr) auto;
+  column-gap:clamp(56px,7vw,112px);
+  align-items:start;
+}
+.home-page .footer-middle>.footer-info:first-child {width:auto}
+.home-page .footer-info {min-width:0;text-align:left}
+.home-page .footer-info-title {
+  margin:0 0 16px;
+  color:var(--dark);
+  font-size:inherit;
+  font-weight:600;
+  line-height:1.5;
+  letter-spacing:inherit;
+}
+.home-page .footer-details {line-height:1.8;letter-spacing:inherit}
+.home-page .footer-details p+p {margin-top:0}
+.home-page .footer-middle .social {margin-left:0;justify-self:end}
+.home-page .social>a,.home-page .social>button {
+  background:rgba(255,255,255,.42);
+  border:1px solid rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+}
+.home-page .social>a:hover,.home-page .social>button:hover {background:rgba(255,255,255,.7)}
+@media (max-width:1100px) {
+  .home-page .footer-middle {grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
+  .home-page .footer-middle .social {grid-column:1/-1}
+}
+@media (max-width:767px) {
+  .home-page .footer-middle {grid-template-columns:1fr;gap:24px}
+  .home-page .footer-middle .social {grid-column:auto;justify-self:start}
+  .home-page .footer-info-title {margin-bottom:12px}
+}
