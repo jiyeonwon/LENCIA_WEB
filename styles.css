@@ -215,7 +215,7 @@
 .my-side-link {min-height:48px;padding:0 16px;display:flex;align-items:center;gap:12px;color:#637b9c;font-size:14px;border-radius:7px}
 .my-side-link:hover {background:#edf4ff;color:#315582}
 .my-side-link.is-active {background:#e6f0ff;color:#315582;font-weight:600}
-.my-side-icon {width:24px;height:24px;display:block;flex:0 0 24px;background:currentColor;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:contain;mask-size:contain;font-size:0}
+.my-side-icon {width:16px;height:16px;display:block;flex:0 0 16px;background:currentColor;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:contain;mask-size:contain;font-size:0}
 .my-side-icon-home {-webkit-mask-image:url('assets/icons/my-home.svg');mask-image:url('assets/icons/my-home.svg')}
 .my-side-icon-reservations {-webkit-mask-image:url('assets/icons/my-calendar.svg');mask-image:url('assets/icons/my-calendar.svg')}
 .my-side-icon-orders {-webkit-mask-image:url('assets/icons/my-shopping-bag.svg');mask-image:url('assets/icons/my-shopping-bag.svg')}
@@ -232,7 +232,7 @@
 .my-quick-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
 .my-quick-card {min-height:142px;padding:22px 24px;border:1px solid #d9e5f6;border-radius:12px;background:#ffffffb8;display:flex;flex-direction:column;transition:transform .2s ease,background-color .2s ease}
 .my-quick-card:hover {transform:translateY(-2px);background:#fff}
-.my-quick-icon {font-size:25px;line-height:1;color:#4c90ed}
+.my-quick-card .my-side-icon {color:#4c90ed;margin-bottom:2px}
 .my-quick-title {display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:600;color:#172d50;margin-top:18px}
 .my-quick-title b {font-size:20px;font-weight:300;color:#7893b5}
 .my-quick-card small {font-size:13px;color:#7b91af;margin-top:8px}
@@ -280,7 +280,7 @@
   .mypage-layout {display:block;padding-top:26px}
   .my-sidebar {position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:24px}
   .my-side-link {min-height:42px;padding:0 10px;font-size:12px;gap:7px}
-  .my-side-icon {width:20px;height:20px;flex-basis:20px}
+  .my-side-icon {width:16px;height:16px;flex-basis:16px}
   .my-profile {grid-template-columns:48px 1fr;gap:12px;padding:20px}
   .my-avatar {width:48px;height:48px;font-size:20px}
   .my-profile h2 {font-size:18px}
