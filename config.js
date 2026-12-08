@@ -1,6 +1,7 @@
 export const config = {
   brandFilm: 'assets/video/brand-film.mp4',
   instagram: '', // 공식 계정 URL
+  appDownloadUrl: '', // 공식 앱 다운로드 URL이 제공되면 여기에 입력
   // 레퍼런스 기반 미리보기. 운영 전 실제 정보·좌표·예약 URL로 교체.
   stores: [
     {id:'seongsu', name:'렌시아 성수 플래그십 스토어', region:'서울', type:'플래그십', address:'서울특별시 성동구 연무장길 27', hours:'매일 11:00 – 20:00', phone:'02-3456-7890', lat:37.5445, lng:127.0528, referencePhoto:'seongsu', preview:true},

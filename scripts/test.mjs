@@ -8,4 +8,16 @@ doc.querySelector('[data-action="search"]').click();doc.querySelector('#query').
 await route('/product/glacier');assert.equal(doc.querySelectorAll('#power option').length,34);doc.querySelector('[data-action="gallery"]').click();assert.equal(doc.querySelector('.image-count').textContent,'2 / 2');doc.querySelector('#power').value='-1.00';doc.querySelector('#reservation').dispatchEvent(new w.SubmitEvent('submit',{cancelable:true,submitter:doc.querySelector('[data-product]')}));await tick();assert.equal(JSON.parse(w.sessionStorage.getItem('lencia-reservation')).power,'-1.00');assert.equal(w.location.hash,'#/stores');
 for(const r of ['/','/shop','/product/glacier','/product/moss','/try-on','/stores','/about','/collection/sage'])await route(r);
 await route('/try-on');for(const id of ['glacier','haze','amber','coco','dusk','moss']){const file=`assets/images/tryon-worn-${id}.png`;assert(fs.existsSync(file)&&fs.statSync(file).size>0,`Missing worn image: ${file}`)}assert.equal(doc.querySelectorAll('.tryon-lens-card').length,6);assert(doc.querySelector('#tryon-canvas'));assert(doc.querySelector('.tryon-divider button'));assert.equal(doc.querySelectorAll('footer').length,0);assert.equal(doc.querySelector('.tryon-compare-controls'),null);assert.equal(doc.querySelector('.tryon-mode[data-tryon-mode="model"]').getAttribute('aria-selected'),'true');assert.equal(doc.querySelector('[data-tryon-mode="upload"]').textContent,'사진 업로드');doc.querySelector('[data-preview="amber"]').click();assert.match(doc.querySelector('#preview-label').textContent,/AMBER/);assert.match(doc.querySelector('#tryon-detail-link').getAttribute('href'),/amber/);doc.querySelector('#tryon-toggle').click();assert(doc.querySelector('.tryon-page').classList.contains('is-comparison-off'));
+const modelSource=doc.querySelector('#tryon-model').getAttribute('src');const selectedLens=doc.querySelector('.tryon-workspace').dataset.selected;
+doc.querySelector('[data-tryon-mode="upload"]').click();
+assert(doc.querySelector('#dialog').open&&doc.querySelector('#dialog').classList.contains('ar-dialog'));
+assert.equal(doc.querySelector('#dialog').getAttribute('aria-labelledby'),'ar-dialog-title');
+assert.match(doc.querySelector('#dialog-content').textContent,/LENCIA \(AR\)는 앱에서만 이용할 수 있어요/);
+assert.equal(doc.querySelector('#tryon-upload'),null,'AR 안내는 파일 선택창을 만들지 않아야 합니다');
+assert.equal(doc.querySelector('#tryon-model').getAttribute('src'),modelSource);
+doc.querySelector('#ar-download-button').click();
+assert.match(doc.querySelector('#ar-download-status').textContent,/링크를 준비 중/);
+doc.querySelector('#dialog .close').click();
+assert.equal(doc.querySelector('#dialog').open,false);
+assert.equal(doc.querySelector('.tryon-workspace').dataset.selected,selectedLens);
 console.log('PASS: 9 routes, local image files, filtering, search, likes, gallery, power selection, reservation handoff, account navigation, color preview, virtual try-on controls.');console.log('Layout, browser rendering, camera permissions and MediaPipe availability are not covered by DOM tests.');w.close();

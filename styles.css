@@ -405,6 +405,12 @@
 .search-suggestions button {min-height:36px;padding:7px 14px;border:1px solid #b7cbe7;border-radius:20px;background:rgba(255,255,255,.33);color:var(--dark);font-size:13px;font-weight:400}
 .search-suggestions button:hover {border-color:var(--blue);background:rgba(226,239,255,.82);color:#315582}
 #dialog.search-dialog .search-submit {width:100%;min-height:44px;margin-top:38px;padding:0 24px;border:1px solid var(--main);border-radius:6px;font-size:14px;font-weight:500;line-height:1.5}
+#dialog.search-dialog.ar-dialog {position:fixed;inset:0;margin:auto;height:max-content;text-align:left}
+.ar-dialog-label {margin:0 0 22px;color:var(--blue);font-size:13px;font-weight:500;line-height:1.4;letter-spacing:.2em}
+#dialog.search-dialog .ar-dialog-body h2 {max-width:540px;margin:0;font-size:28px;font-weight:500;line-height:1.4;letter-spacing:-.02em;color:#172d50}
+#dialog.search-dialog .ar-dialog-subtitle {max-width:540px;margin:18px 0 0;color:#637b9c;font-size:16px;font-weight:400;line-height:1.55}
+#dialog.search-dialog .ar-download-button {display:flex;align-items:center;justify-content:center;gap:10px;margin-top:42px}
+.ar-download-status {margin:12px 0 0;color:#637b9c;font-size:13px;line-height:1.5;text-align:center}
 @keyframes search-dialog-enter {from {opacity:0;transform:scale(.98) translateY(7px)}to {opacity:1;transform:scale(1) translateY(0)}}
 @keyframes search-backdrop-enter {from {opacity:0}to {opacity:1}}
 @media (max-width:600px) {
@@ -415,6 +421,10 @@
   #dialog.search-dialog #search-form {margin-top:26px}
   .search-suggestions {margin-top:24px}
   #dialog.search-dialog .search-submit {margin-top:30px}
+  .ar-dialog-label {margin-bottom:18px}
+  #dialog.search-dialog .ar-dialog-body h2 {font-size:24px}
+  #dialog.search-dialog .ar-dialog-subtitle {font-size:14px}
+  #dialog.search-dialog .ar-download-button {margin-top:34px}
 }
 @media (prefers-reduced-motion:reduce) {
   #dialog.search-dialog,#dialog.search-dialog::backdrop {animation:none}
