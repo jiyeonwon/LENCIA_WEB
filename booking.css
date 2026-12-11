@@ -1,0 +1,73 @@
+.booking-page{min-height:calc(100vh - 111px);padding:56px 0 96px;background:linear-gradient(155deg,#f9fbff 0%,#f2f7ff 58%,#e5f0ff 100%);color:#172d50}
+.booking-layout{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(300px,.85fr);gap:28px;align-items:start;margin-top:32px}
+.booking-form,.booking-summary,.booking-complete{background:rgba(255,255,255,.74);border:1px solid #d9e5f6;border-radius:16px}
+.booking-form{padding:4px 32px}
+.booking-section{padding:30px 0;border-bottom:1px solid #d9e5f6}
+.booking-section:last-child{border-bottom:0}
+.booking-section-title{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.booking-section-title>span{display:grid;place-items:center;width:25px;height:25px;flex:none;border-radius:50%;background:#c5deff;color:#315582;font-size:13px;font-weight:500}
+.booking-section-title h2{font-size:18px;font-weight:600;line-height:1.4}
+.booking-store-card{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:20px;align-items:center;padding:12px;background:#edf5ff80;border:1px solid #e1eaf7;border-radius:10px}
+.booking-store-card .store-photo{aspect-ratio:330/155;border-radius:7px}
+.booking-store-card h3{font-size:16px;font-weight:600;line-height:1.4}
+.booking-store-card p{margin-top:7px;color:#637b9c;font-size:13px;line-height:1.45}
+.booking-store-card .store-button{font-size:12px;gap:8px;min-height:40px}
+.booking-store-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.booking-store-choices[hidden]{display:none}
+.booking-store-choices button{min-height:60px;padding:10px 12px;border:1px solid #b7cbe7;border-radius:5px;background:#ffffffa8;text-align:left;font-size:13px;line-height:1.4}
+.booking-store-choices button:hover{border-color:var(--blue);background:#edf5ff}
+.booking-store-choices small{display:block;margin-top:3px;color:#637b9c;font-size:11px}
+.booking-fields{display:grid;gap:16px}
+.booking-fields.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.booking-fields label,.booking-product-options label{display:flex;flex-direction:column;gap:8px;color:#315582;font-size:13px;font-weight:500}
+.booking-fields label em,.booking-consents b{font-style:normal;color:#3f78c4;font-size:11px;font-weight:500}
+.booking-fields label small,.booking-consents small{font-size:11px;font-weight:400;color:#637b9c}
+.booking-fields input,.booking-fields select,.booking-product-options select{width:100%;min-width:0;min-height:44px;padding:9px 12px;border:1px solid #b7cbe7;border-radius:5px;background:#ffffffc9;color:#172d50;font-size:13px;font-weight:400}
+.booking-field-note{margin-top:10px;color:#637b9c;font-size:12px;line-height:1.5}
+.booking-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.booking-product-card{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding:14px 7px 15px;border:1px solid #d9e5f6;border-radius:9px;background:#ffffff80;text-align:center}
+.booking-product-card:hover{background:#f4f9ff;border-color:#9fc5f7}
+.booking-product-card.is-selected{background:#edf5ff;border-color:var(--main)}
+.booking-product-card img{width:82px;height:82px;object-fit:contain}
+.booking-product-card strong{margin-top:7px;font-size:12px;font-weight:500;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.booking-product-card small{margin-top:3px;font-size:11px;font-weight:400;color:#637b9c}
+.booking-product-price{margin-top:8px;font-size:12px;font-weight:500;color:#315582}
+.booking-product-check{position:absolute;right:9px;top:8px;display:none;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--blue);color:white;font-size:11px}
+.booking-product-card.is-selected .booking-product-check{display:grid}
+.booking-product-options{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-top:20px}
+.booking-product-options>div>span{display:block;margin-bottom:8px;color:#315582;font-size:13px;font-weight:500}
+.booking-quantity{display:flex;align-items:center;height:44px;border:1px solid #b7cbe7;border-radius:5px;overflow:hidden;background:#ffffffc9}
+.booking-quantity button{width:40px;height:100%;font-size:20px;color:#315582}
+.booking-quantity button:hover{background:#edf5ff}
+.booking-quantity output{display:grid;place-items:center;min-width:42px;height:100%;border-left:1px solid #d9e5f6;border-right:1px solid #d9e5f6;font-size:13px}
+.booking-consents{display:grid;gap:12px;margin-top:20px;color:#315582;font-size:13px}
+.booking-consents label{display:flex;align-items:flex-start;gap:9px;line-height:1.5}
+.booking-consents input{width:16px;height:16px;margin:1px 0 0;accent-color:var(--blue)}
+.booking-summary{position:sticky;top:24px;padding:28px}
+.booking-summary h2{padding-bottom:19px;border-bottom:1px solid #d9e5f6;font-size:18px;font-weight:600}
+.booking-summary-row{display:grid;gap:7px;padding:18px 0;border-bottom:1px solid #d9e5f6}
+.booking-summary-row>span{color:#637b9c;font-size:12px}
+.booking-summary-row strong{font-size:14px;font-weight:500;line-height:1.5}
+.booking-summary-product>div{display:flex;align-items:center;gap:12px;color:#637b9c;font-size:13px}
+.booking-summary-product img{width:58px;height:58px;object-fit:contain;flex:none}
+.booking-summary-product strong,.booking-summary-product small{display:block}
+.booking-summary-product small{margin-top:4px;color:#637b9c;font-size:12px}
+.booking-notes{padding:20px 0 8px;color:#637b9c;font-size:12px;line-height:1.6}
+.booking-notes h3{margin-bottom:8px;color:#315582;font-size:13px;font-weight:500}
+.booking-notes p+p{margin-top:6px}
+.booking-required-note{min-height:36px;margin-top:8px;color:#637b9c;font-size:12px;line-height:1.5}
+.booking-submit{width:100%;min-height:46px;gap:12px;font-size:14px}
+.booking-submit:disabled{opacity:.5;cursor:not-allowed}
+.booking-submit:disabled:hover{background:var(--main);color:#fff}
+.booking-complete{max-width:760px;margin:38px auto 0;padding:42px}
+.booking-complete h1,.booking-complete h2{font-size:24px;font-weight:500;line-height:1.4}
+.booking-complete>p{margin-top:12px;color:#637b9c;font-size:14px;line-height:1.5}
+.booking-complete .booking-demo-label{margin:0 0 12px;color:var(--blue);font-size:12px;font-weight:500;letter-spacing:.08em}
+.booking-complete dl{display:grid;grid-template-columns:140px 1fr;gap:14px 22px;margin:28px 0;padding:24px 0;border-top:1px solid #d9e5f6;border-bottom:1px solid #d9e5f6;font-size:14px}
+.booking-complete dt{color:#637b9c}.booking-complete dd{margin:0;color:#172d50;font-weight:500}
+.my-booking-notice{padding:18px 22px;border:1px solid #d9e5f6;border-radius:12px;background:#e6f0ff;color:#315582;font-size:13px;line-height:1.6}
+.my-booking-notice small{font-size:12px;color:#637b9c}
+.my-record-thumb .store-photo-reference{display:block;width:100%;height:100%;background-size:465.454545% 660.645161%}
+@media(max-width:1100px){.booking-layout{grid-template-columns:minmax(0,1.45fr) minmax(280px,.85fr);gap:18px}.booking-form{padding:4px 22px}.booking-summary{padding:22px}.booking-store-card{grid-template-columns:150px 1fr}.booking-store-card .store-button{grid-column:2;justify-self:start}.booking-product-grid{gap:7px}}
+@media(max-width:800px){.booking-layout{grid-template-columns:1fr}.booking-summary{position:static}.booking-store-card{grid-template-columns:180px 1fr}.booking-store-card .store-button{grid-column:2}.booking-page{padding-bottom:64px}}
+@media(max-width:600px){.booking-page{padding-top:28px}.booking-layout{margin-top:22px}.booking-form{padding:0 18px}.booking-section{padding:24px 0}.booking-store-card{grid-template-columns:1fr;gap:12px}.booking-store-card .store-photo{max-width:100%;aspect-ratio:330/155}.booking-store-card .store-button{grid-column:1}.booking-store-choices{grid-template-columns:1fr}.booking-fields.two{grid-template-columns:1fr}.booking-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.booking-product-options{grid-template-columns:1fr}.booking-summary{padding:20px}.booking-complete{margin:24px auto 0;padding:24px}.booking-complete dl{grid-template-columns:1fr;gap:5px;margin:22px 0}.booking-complete dd{margin-bottom:10px}}

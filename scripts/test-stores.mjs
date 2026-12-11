@@ -11,6 +11,6 @@ d.querySelector('[data-store-region="서울"]').click();assert.equal(d.querySele
 const input=d.querySelector('#store-query');input.value='없는매장';input.dispatchEvent(new w.Event('input'));assert(d.querySelector('.store-empty'));d.querySelector('[data-store-reset]').click();assert.equal(d.querySelectorAll('.store-row').length,2);
 mount('map','b');assert.match(d.querySelector('.store-detail-card h2').textContent,/부산/);d.querySelector('[data-store-select="a"]').click();assert.match(d.querySelector('.store-detail-card h2').textContent,/서울/);
 d.querySelector('[data-store-type="백화점"]').click();assert(d.querySelector('.store-empty'));d.querySelector('[data-store-reset]').click();
-d.querySelector('[data-store-reserve="a"]').click();assert(d.querySelector('#store-booking'));d.querySelector('#store-booking').dispatchEvent(new w.Event('submit',{cancelable:true}));assert.equal(JSON.parse(w.sessionStorage.getItem('lencia-reservation')).store,'a');assert.match(d.querySelector('#dialog-content').textContent,/접수되지 않았습니다/);
+assert.equal(d.querySelector('[data-store-reserve="a"]').getAttribute('href'),'#/booking/a');
 d.querySelector('[data-store-nearby]').click();assert.match(d.querySelector('#store-map-status').textContent,/위치 기능/);
-views.cleanup();w.close();console.log('PASS: store region/search/type filters, no-results reset, map selection, nearby fallback and honest reservation draft.');
+views.cleanup();w.close();console.log('PASS: store region/search/type filters, no-results reset, map selection, nearby fallback and booking route handoff.');

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {config} from '../config.js';
 
-const appSource=fs.readFileSync('stores.js','utf8').replace('export function createStores','function createStores')+'\n'+fs.readFileSync('app.js','utf8').replace("import {createStores} from './stores.js';",'').replace("import {config} from './config.js';",`const config=${JSON.stringify(config)};`);
+const appSource=fs.readFileSync('stores.js','utf8').replace('export function createStores','function createStores')+'\n'+fs.readFileSync('booking.js','utf8').replace('export function getBookings','function getBookings').replace('export function createBooking','function createBooking')+'\n'+fs.readFileSync('app.js','utf8').replace("import {createStores} from './stores.js';",'').replace("import {createBooking,getBookings} from './booking.js';",'').replace("import {config} from './config.js';",`const config=${JSON.stringify(config)};`);
 const tick=()=>new Promise(resolve=>setTimeout(resolve,15));
 function mount(saved){
   const dom=new JSDOM(fs.readFileSync('index.html','utf8'),{url:'http://localhost/',runScripts:'outside-only'});
