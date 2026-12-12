@@ -296,6 +296,9 @@
 .my-record h3 {font-size:15px;font-weight:600;margin-top:6px}
 .my-record-meta {font-size:12px;color:#637b9c;margin-top:5px}
 .my-status {padding:8px 12px;border-radius:999px;background:#e6f0ff;color:#4c90ed;font-size:12px;white-space:nowrap}
+.my-status-upcoming {background:#e6f0ff;color:#4c90ed}
+.my-status-completed {background:#f1f3f5;color:#6f7b88}
+.my-status-cancelled {background:#fbeceb;color:#c77a78}
 .my-empty {padding:28px 24px;border:1px solid #d9e5f6;border-radius:12px;background:#ffffffb8;color:#637b9c}
 .my-empty h3 {font-size:15px;font-weight:500;color:#315582}
 .my-empty p {font-size:13px;margin-top:7px}
