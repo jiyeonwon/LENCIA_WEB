@@ -28,6 +28,13 @@
 .booking-select-chevron{position:absolute;right:12px;top:50%;width:16px;height:16px;transform:translateY(-50%);pointer-events:none;opacity:.72}
 .booking-field-note{margin-top:10px;color:#637b9c;font-size:12px;line-height:1.5}
 .booking-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.booking-product-carousel{overflow:hidden;width:100%;}
+.booking-product-carousel .booking-product-grid{grid-auto-flow:column;grid-auto-columns:calc((100% - 20px)/3);grid-template-columns:none;grid-template-rows:1fr;overflow-x:auto;overflow-y:hidden;padding:1px 1px 4px;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;cursor:grab;touch-action:pan-x;overscroll-behavior-x:contain}
+.booking-product-carousel .booking-product-grid::-webkit-scrollbar{display:none}
+.booking-product-carousel .booking-product-grid.is-dragging{cursor:grabbing;scroll-behavior:auto;user-select:none}
+.booking-product-carousel .booking-product-card{scroll-snap-align:start}
+.booking-carousel-indicator{position:relative;height:2px;margin-top:12px;background:#d9e5f6;overflow:hidden}
+.booking-carousel-indicator>span{position:absolute;top:0;left:0;width:50%;height:100%;background:#8bbef3;transition:left .28s ease-out,width .2s ease-out}
 .booking-product-card{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding:14px 7px 15px;border:1px solid #d9e5f6;border-radius:9px;background:#ffffff80;text-align:center}
 .booking-product-card:hover{background:#f4f9ff;border-color:#9fc5f7}
 .booking-product-card.is-selected{background:#edf5ff;border-color:var(--main)}
@@ -76,4 +83,4 @@
 .my-record-thumb .store-photo-reference{display:block;width:100%;height:100%;background-size:465.454545% 660.645161%}
 @media(max-width:1100px){.booking-layout{grid-template-columns:minmax(0,1.45fr) minmax(280px,.85fr);gap:18px}.booking-form{padding:4px 22px}.booking-summary{padding:22px}.booking-store-card{grid-template-columns:150px 1fr}.booking-store-card .store-button{grid-column:2;justify-self:start}.booking-product-grid{gap:7px}}
 @media(max-width:800px){.booking-layout{grid-template-columns:1fr}.booking-summary{position:static}.booking-store-card{grid-template-columns:180px 1fr}.booking-store-card .store-button{grid-column:2}.booking-page{padding-bottom:64px}}
-@media(max-width:600px){.booking-page{padding-top:28px}.booking-layout{margin-top:22px}.booking-form{padding:0 18px}.booking-section{padding:24px 0}.booking-store-card{grid-template-columns:1fr;gap:12px}.booking-store-card .store-photo{max-width:100%;aspect-ratio:330/155}.booking-store-card .store-button{grid-column:1}.booking-store-choices{grid-template-columns:1fr}.booking-fields.two{grid-template-columns:1fr}.booking-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.booking-product-options{grid-template-columns:1fr}.booking-summary{padding:20px}.booking-complete{margin:24px auto 0;padding:24px}.booking-complete dl{grid-template-columns:1fr;gap:5px;margin:22px 0}.booking-complete dd{margin-bottom:10px}}
+@media(max-width:600px){.booking-page{padding-top:28px}.booking-layout{margin-top:22px}.booking-form{padding:0 18px}.booking-section{padding:24px 0}.booking-store-card{grid-template-columns:1fr;gap:12px}.booking-store-card .store-photo{max-width:100%;aspect-ratio:330/155}.booking-store-card .store-button{grid-column:1}.booking-store-choices{grid-template-columns:1fr}.booking-fields.two{grid-template-columns:1fr}.booking-product-carousel .booking-product-grid{grid-auto-columns:calc((100% - 10px)/2)}.booking-product-options{grid-template-columns:1fr}.booking-summary{padding:20px}.booking-complete{margin:24px auto 0;padding:24px}.booking-complete dl{grid-template-columns:1fr;gap:5px;margin:22px 0}.booking-complete dd{margin-bottom:10px}}
