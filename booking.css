@@ -23,6 +23,9 @@
 .booking-fields label em,.booking-consents b{font-style:normal;color:#3f78c4;font-size:11px;font-weight:500}
 .booking-fields label small,.booking-consents small{font-size:11px;font-weight:400;color:#637b9c}
 .booking-fields input,.booking-fields select,.booking-product-options select{width:100%;min-width:0;min-height:44px;padding:9px 12px;border:1px solid #b7cbe7;border-radius:5px;background:#ffffffc9;color:#172d50;font-size:13px;font-weight:400}
+.booking-select-wrap{position:relative;display:block;width:100%;min-height:44px}
+.booking-select-wrap select{height:44px;padding-right:38px;appearance:none;-webkit-appearance:none;cursor:pointer}
+.booking-select-chevron{position:absolute;right:12px;top:50%;width:16px;height:16px;transform:translateY(-50%);pointer-events:none;opacity:.72}
 .booking-field-note{margin-top:10px;color:#637b9c;font-size:12px;line-height:1.5}
 .booking-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .booking-product-card{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding:14px 7px 15px;border:1px solid #d9e5f6;border-radius:9px;background:#ffffff80;text-align:center}
@@ -40,9 +43,10 @@
 .booking-quantity button{width:40px;height:100%;font-size:20px;color:#315582}
 .booking-quantity button:hover{background:#edf5ff}
 .booking-quantity output{display:grid;place-items:center;min-width:42px;height:100%;border-left:1px solid #d9e5f6;border-right:1px solid #d9e5f6;font-size:13px}
-.booking-consents{display:grid;gap:12px;margin-top:20px;color:#315582;font-size:13px}
-.booking-consents label{display:flex;align-items:flex-start;gap:9px;line-height:1.5}
-.booking-consents input{width:16px;height:16px;margin:1px 0 0;accent-color:var(--blue)}
+.booking-consents{display:grid;gap:11px;margin-top:20px;color:#315582;font-size:13px}
+.booking-consents label{display:flex;align-items:center;gap:10px;min-height:20px;line-height:20px}
+.booking-consents label span{display:inline-flex;align-items:center;gap:4px;min-width:0}
+.booking-consents input{width:16px;height:16px;flex:0 0 16px;margin:0;accent-color:var(--blue)}
 .booking-summary{position:sticky;top:24px;padding:28px}
 .booking-summary h2{padding-bottom:19px;border-bottom:1px solid #d9e5f6;font-size:18px;font-weight:600}
 .booking-summary-row{display:grid;gap:7px;padding:18px 0;border-bottom:1px solid #d9e5f6}
@@ -52,7 +56,7 @@
 .booking-summary-product img{width:58px;height:58px;object-fit:contain;flex:none}
 .booking-summary-product strong,.booking-summary-product small{display:block}
 .booking-summary-product small{margin-top:4px;color:#637b9c;font-size:12px}
-.booking-notes{padding:20px 0 8px;color:#637b9c;font-size:12px;line-height:1.6}
+.booking-notes{padding:20px 0 2px;color:#637b9c;font-size:12px;line-height:1.6}
 .booking-notes h3{margin-bottom:8px;color:#315582;font-size:13px;font-weight:500}
 .booking-notes p+p{margin-top:6px}
 .booking-required-note{min-height:36px;margin-top:8px;color:#637b9c;font-size:12px;line-height:1.5}
