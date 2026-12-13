@@ -4,11 +4,11 @@ const pad=value=>String(value).padStart(2,'0');
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
 const dateLabel=value=>{if(!value)return '방문 일정을 선택해 주세요.';const [y,m,d]=value.split('-').map(Number);return `${y}.${pad(m)}.${pad(d)} (${['일','월','화','수','목','금','토'][new Date(y,m-1,d).getDay()]})`};
 export function getBookings(){try{const records=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');return Array.isArray(records)?records.filter(record=>record&&typeof record.number==='string'):[]}catch{return []}}
-export function createBooking({config,products,PageTitle,esc,asset}){
+export function createBooking({config,products,PageTitle,esc,asset,productImage}){
   let state=null;
   const byStore=id=>config.stores.find(store=>store.id===id);
   const byProduct=id=>products.find(product=>product.id===id);
-  const image=product=>asset('0-imgChatGpt202611240707101'+(product.i+1));
+  const image=product=>productImage?productImage(product):asset(product.lensImage||'0-imgChatGpt202611240707101'+(product.i+1));
   const price=product=>Number(String(product?.price||'0').replace(/,/g,''));
   const won=value=>`${Number(value).toLocaleString('ko-KR')}원`;
   const readDraft=()=>{try{return JSON.parse(sessionStorage.getItem(DRAFT_KEY)||'{}')||{}}catch{return {}}};
