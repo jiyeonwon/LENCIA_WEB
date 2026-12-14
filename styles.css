@@ -20,6 +20,10 @@
   position: relative;
 }
 
+/* PUSCON uses the supplied artwork as a single, self-contained mark. */
+.puscon-mark {z-index:1;display:grid;place-items:center;overflow:visible}
+.puscon-mark>img {position:static;width:100%;height:100%;max-width:none;object-fit:contain}
+
 /* Virtual try-on: a quiet, two-column fitting workspace built from the shared shop tokens. */
 .tryon-page {min-height:calc(100vh - 111px);background:linear-gradient(180deg,#fff 0%,#f4f8ff 100%);color:#172d50}
 .tryon-wrap {max-width:1280px;padding:64px 0 104px}
