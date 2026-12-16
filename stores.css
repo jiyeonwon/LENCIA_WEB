@@ -25,6 +25,8 @@
 #store-results{display:grid;gap:18px}
 .store-row{display:grid;grid-template-columns:minmax(200px,32%) minmax(0,1fr) 200px;gap:32px;align-items:center;padding:14px 24px 14px 20px;background:var(--store-surface);border:1px solid rgb(255 255 255 / .75);border-radius:16px;min-width:0}
 .store-photo{display:block;width:100%;aspect-ratio:330/155;object-fit:cover;border-radius:10px;overflow:hidden;background-color:#e6eef7}
+img[src*="store-seomyeon"]{object-position:center 42%}
+img[src*="store-hongdae"]{object-position:center 48%}
 /* Only the supplied store photographs are displayed; all UI is real HTML. */
 .store-photo-reference{background-image:url('assets/stores/reference-list.png');background-repeat:no-repeat;background-size:465.454545% 660.645161%}
 .store-photo-seongsu{background-position:31.59204% 48.331416%}
