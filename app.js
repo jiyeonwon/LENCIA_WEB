@@ -5,7 +5,7 @@ const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"']/g,c
 const asset=(name,ext='png')=>`assets/${ext==='svg'?'icons':'images'}/${name}.${ext}`;
 const icon=(name,cls='')=>`<img class="icon ${cls}" src="${asset('0-'+name,'svg')}" alt="">`;
 const products=[
-  {id:'glacier',name:'GLACIER 블루 그레이',diameter:'13.2',price:'25,000',rating:'5.0',reviews:'2,302',likes:'27,673',puscon:true,isNew:true,category:'원데이',cycle:'1Day 권장',pack:'10P',wearImage:'0-imgUnknown141',lensImage:'0-imgChatGpt2026112407071011'},
+  {id:'glacier',name:'GLACIER 블루 그레이',diameter:'13.2',price:'25,000',rating:'5.0',reviews:'2,302',likes:'27,673',puscon:true,isNew:true,category:'원데이',cycle:'1Day 권장',pack:'10P',wearImage:'0-imgUnknown141',lensImage:'0-imgChatGpt2026112407071011',detailImages:['day-glacier-model-1','day-glacier-model-2','day-glacier-model-3','0-imgUnknown141','0-imgChatGpt2026112407071011']},
   {id:'haze',name:'HAZE MUSE 라벤더',diameter:'13.2',price:'25,000',rating:'4.8',reviews:'1,921',likes:'18,641',puscon:true,isNew:true,category:'원데이',cycle:'1Day 권장',pack:'10P',wearImage:'0-imgUnknown142',lensImage:'0-imgChatGpt2026112407071012',detailImages:['day-haze-model-1','day-haze-model-2','day-haze-model-3','0-imgUnknown142','0-imgChatGpt2026112407071012']},
   {id:'amber',name:'AMBER GLOW 브라운',diameter:'13.2',price:'20,000',rating:'5.0',reviews:'5,822',likes:'52,162',puscon:true,isNew:false,category:'원데이',cycle:'1Day 권장',pack:'10P',wearImage:'0-imgUnknown143',lensImage:'0-imgChatGpt2026112407071013'},
   {id:'coco',name:'COCO MELLOW 모카',diameter:'13.2',price:'20,000',rating:'4.9',reviews:'6,092',likes:'57,325',puscon:true,isNew:false,category:'원데이',cycle:'1Day 권장',pack:'10P',wearImage:'0-imgUnknown144',lensImage:'0-imgChatGpt2026112407071014'},
