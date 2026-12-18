@@ -77,6 +77,7 @@ async function initAboutPdf(){
         if(segment.image==='package'){
           const packageImage=document.createElement('img');
           packageImage.className='about-pdf-package-hand';packageImage.src='assets/images/about-package-hand.png';packageImage.alt='손으로 든 LENCIA GLACIER 렌즈 패키지';packageImage.decoding='async';host.appendChild(packageImage);
+          const seam=document.createElement('span');seam.className='about-pdf-package-seam';seam.setAttribute('aria-hidden','true');seam.style.top=`${segment.start-1}px`;host.appendChild(seam);
         }
         for(let top=segment.start;top<segment.end;top+=chunkHeight){
           const height=Math.min(chunkHeight,segment.end-top),canvas=document.createElement('canvas');

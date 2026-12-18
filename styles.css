@@ -622,3 +622,4 @@
 .about-pdf-logo-motion{position:absolute;z-index:1;left:11%;display:block;width:78%;height:auto;aspect-ratio:16/9;object-fit:contain;border:0;box-shadow:none;background:#fff}
 .about-pdf-package-hand{display:block;width:100%;height:auto;margin:0;padding:0;border:0;object-fit:contain}
 .about-pdf-brand-naming{display:block;width:100%;height:auto;margin:0;padding:0;border:0;object-fit:contain}
+.about-pdf-package-seam{position:absolute;z-index:1;left:0;right:0;height:2px;background:#000;pointer-events:none}
