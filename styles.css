@@ -617,3 +617,4 @@
   .reservation-cancel-detail dl {font-size:11px;gap:4px 8px}
   .reservation-cancel-actions {margin-top:20px;padding-top:16px}
 }
+.about-page{width:100%;margin:0;padding:0;overflow-x:hidden;background:#fff}.about-pdf{width:100%;margin:0;padding:0;overflow:hidden;background:#fff}.about-pdf-canvas{display:block;width:100%;height:auto;margin:0;padding:0;border:0;vertical-align:top}.about-pdf-status{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
