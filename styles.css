@@ -105,6 +105,21 @@
 .home-page .collection-button svg {flex:none;transition:transform .2s ease}
 .home-page .collection-button:hover {background:var(--pale);border-color:var(--blue);color:var(--dark)}
 .home-page .collection-button:hover svg {transform:translateX(3px)}
+.home-page .collection.home-motion-ready [data-home-reveal]{opacity:0;transform:translateY(20px);transition:opacity 700ms cubic-bezier(.22,1,.36,1),transform 700ms cubic-bezier(.22,1,.36,1)}
+.home-page .collection.home-motion-ready.is-visible [data-home-reveal]{opacity:1;transform:none}
+.home-page .collection-label[data-home-reveal]{transition-delay:0ms!important}
+.home-page .collection h1[data-home-reveal]{transition-delay:100ms!important}
+.home-page .collection-sub[data-home-reveal]{transition-delay:200ms!important}
+.home-page .collection-item:nth-child(1)>div[data-home-reveal]{transition-delay:300ms!important}
+.home-page .collection-item:nth-child(2)>div[data-home-reveal]{transition-delay:400ms!important}
+.home-page .collection-item:nth-child(3)>div[data-home-reveal]{transition-delay:500ms!important}
+.home-page .collection-item:nth-child(4)>div[data-home-reveal]{transition-delay:600ms!important}
+.home-page .collection-item:nth-child(1)>h2[data-home-reveal],.home-page .collection-item:nth-child(1)>p[data-home-reveal]{transition-delay:430ms!important}
+.home-page .collection-item:nth-child(2)>h2[data-home-reveal],.home-page .collection-item:nth-child(2)>p[data-home-reveal]{transition-delay:530ms!important}
+.home-page .collection-item:nth-child(3)>h2[data-home-reveal],.home-page .collection-item:nth-child(3)>p[data-home-reveal]{transition-delay:630ms!important}
+.home-page .collection-item:nth-child(4)>h2[data-home-reveal],.home-page .collection-item:nth-child(4)>p[data-home-reveal]{transition-delay:730ms!important}
+.home-page .collection-button[data-home-reveal]{transition-delay:850ms!important}
+@media(prefers-reduced-motion:reduce){.home-page .collection.home-motion-ready [data-home-reveal]{opacity:1;transform:none;transition:none}}
 .home-lower > footer {background:transparent}
 @media (max-width:1100px) and (min-width:768px) {
   .home-page .collection {padding-top:80px;padding-bottom:96px}
@@ -283,6 +298,9 @@
 .my-outline-btn,.my-primary-btn {display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border:1px solid #b7cbe7;border-radius:5px;color:#315582;font-size:13px;font-weight:500;background:transparent}
 .my-outline-btn:hover {background:#edf4ff;border-color:var(--blue)}
 .my-primary-btn {background:var(--main);border-color:var(--main);color:#fff;cursor:pointer}
+.btn.primary,.detail-actions .btn.primary,.my-primary-btn,.tryon-link-primary,.store-button-primary,#dialog.search-dialog .search-submit{border-color:transparent}
+.btn.primary:hover,.btn.primary:active,.detail-actions .btn.primary:hover,.detail-actions .btn.primary:active,.my-primary-btn:hover,.my-primary-btn:active,.tryon-link-primary:hover,.tryon-link-primary:active,.store-button-primary:hover,.store-button-primary:active,#dialog.search-dialog .search-submit:hover,#dialog.search-dialog .search-submit:active{border-color:transparent}
+.btn.primary:focus-visible,.detail-actions .btn.primary:focus-visible,.my-primary-btn:focus-visible,.tryon-link-primary:focus-visible,.store-button-primary:focus-visible,#dialog.search-dialog .search-submit:focus-visible{border-color:transparent;outline:2px solid var(--blue);outline-offset:3px}
 .my-quick-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
 .my-quick-card {min-height:142px;padding:22px 24px;border:1px solid #d9e5f6;border-radius:12px;background:#ffffffb8;display:flex;flex-direction:column;transition:transform .2s ease,background-color .2s ease}
 .my-quick-card:hover {transform:translateY(-2px);background:#fff}
@@ -629,3 +647,6 @@
   .my-profile>div:nth-child(2),.my-record-kicker,.my-record-meta{min-width:0;overflow-wrap:anywhere}
   #dialog{max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);overflow-y:auto}
 }
+/* Filled actions share a clean edge; outlined actions retain their border. */
+.tryon-link{justify-content:center;text-align:center}
+#dialog.search-dialog .search-submit{border-color:transparent}

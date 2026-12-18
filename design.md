@@ -172,3 +172,8 @@ TRY ON은 SHOP과 동일한 Pretendard/Outfit 타이포그래피와 아이시 �
 - SNS 원형 버튼: 데스크톱 58×58px, 내부 아이콘 27~30px, 간격 24px. 모바일 버튼은 42×42px, 간격 12px이다. 반투명 화이트 배경·1px 화이트 테두리·12px 배경 블러를 유지한다.
 - 수직 여백: 푸터 상단 56px, 상단 링크와 정보 영역 사이 46px, 소제목과 본문 사이 12px, 정보 본문 행간 1.7, 정보와 하단 약관 사이 64px. 모바일은 화면 폭에 맞춰 간격을 줄인다.
 - 홈 하단의 기존 아이시 블루 연속 그라데이션과 모든 문구·링크·3열 정보 구조를 유지한다.
+
+## 공통 CTA 및 HOME 컬렉션 모션
+- Filled Button(`.primary`, `.my-primary-btn`, `.tryon-link-primary`, `.store-button-primary`)은 기존 높이·색·서체·radius를 유지하고 외곽 스트로크만 투명하게 처리한다. Outline Button은 기존 1px 테두리를 유지한다. 키보드 `:focus-visible`에는 별도의 명확한 outline을 둔다.
+- CTA의 장식용 우측/사선 화살표는 사용하지 않고 텍스트를 중앙 정렬한다. 뒤로 가기, 드롭다운, 캐러셀 등 조작 방향을 설명하는 화살표는 유지한다.
+- HOME 컬렉션은 Intersection Observer로 진입 시 한 번만 reveal한다. 라벨→제목→설명→렌즈 이미지(좌→우)→상품 정보→CTA 순서로 20px 이하의 slide-up과 700ms fade를 적용한다. 렌더 초기화 실패·3초 지연 시 모든 콘텐츠를 표시하고 `prefers-reduced-motion`에서는 모션을 생략한다.
