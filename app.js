@@ -63,11 +63,16 @@ async function initAboutPdf(){
         const top=index*chunkHeight,height=Math.min(chunkHeight,pageHeight-top),canvas=document.createElement('canvas');
         canvas.className='about-pdf-canvas';canvas.dataset.index=String(index);canvas.width=Math.max(1,Math.round(width*pixelRatio));canvas.height=Math.max(1,Math.round(height*pixelRatio));canvas.style.width='100%';canvas.style.height=`${height}px`;canvas.setAttribute('aria-label',`LENCIA 포트폴리오 ${index+1} / ${count}`);host.appendChild(canvas);return {canvas,top,height};
       });
-      const renderChunk=async chunk=>{
-        if(cancelled||rendered.has(chunk.canvas)||!chunk.canvas.isConnected)return;
+      let renderQueue=Promise.resolve();
+      const renderChunk=chunk=>{
+        if(cancelled||rendered.has(chunk.canvas)||!chunk.canvas.isConnected)return renderQueue;
         rendered.set(chunk.canvas,true);
-        const viewport=page.getViewport({scale:scale*pixelRatio});
-        try{await page.render({canvasContext:chunk.canvas.getContext('2d',{alpha:false}),viewport,transform:[1,0,0,1,0,-Math.round(chunk.top*pixelRatio)]}).promise}catch(error){rendered.delete(chunk.canvas);if(error?.name!=='RenderingCancelledException')console.warn('ABOUT PDF chunk render failed',error)}
+        renderQueue=renderQueue.then(async()=>{
+          if(cancelled||!chunk.canvas.isConnected)return;
+          const viewport=page.getViewport({scale:scale*pixelRatio});
+          try{await page.render({canvasContext:chunk.canvas.getContext('2d',{alpha:false}),viewport,transform:[1,0,0,1,0,-Math.round(chunk.top*pixelRatio)]}).promise}catch(error){rendered.delete(chunk.canvas);if(error?.name!=='RenderingCancelledException')console.warn('ABOUT PDF chunk render failed',error)}
+        }).catch(error=>{rendered.delete(chunk.canvas);if(error?.name!=='RenderingCancelledException')console.warn('ABOUT PDF chunk render failed',error)});
+        return renderQueue;
       };
       observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)renderChunk(chunks[Number(entry.target.dataset.index)])}),{rootMargin:'1200px 0px'});
       chunks.forEach(chunk=>observer.observe(chunk.canvas));
