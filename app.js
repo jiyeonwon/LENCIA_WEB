@@ -45,7 +45,7 @@ let cleanupAboutPdf=()=>{};
 async function initAboutPdf(){
   const host=$('.about-pdf');
   if(!host||typeof window==='undefined'||typeof IntersectionObserver==='undefined'||typeof ResizeObserver==='undefined')return;
-  let cancelled=false,observer=null,resizeObserver=null,resizeTimer=0;
+  let cancelled=false,observer=null,resizeObserver=null,resizeTimer=0,renderedWidth=0;
   cleanupAboutPdf=()=>{cancelled=true;observer?.disconnect();resizeObserver?.disconnect();clearTimeout(resizeTimer)};
   try{
     const pdfjs=await import('./assets/vendor/pdfjs/pdf.min.mjs');
@@ -61,6 +61,8 @@ async function initAboutPdf(){
     const renderChunks=()=>{
       if(cancelled||!host.isConnected)return;
       const width=Math.max(1,host.clientWidth),pixelRatio=Math.min(window.devicePixelRatio||1,2),scale=width/baseViewport.width;
+      if(width===renderedWidth)return;
+      renderedWidth=width;
       // Replace the dieline and cropped package photo with the full original photo.
       const namingStart=7195,namingEnd=8000,namingHeight=804;
       const packageStart=19787,packageEnd=22504,packageHeight=baseViewport.width*941/1672;
@@ -97,7 +99,7 @@ async function initAboutPdf(){
         renderQueue=renderQueue.then(async()=>{
           if(cancelled||!chunk.canvas.isConnected)return;
           const viewport=page.getViewport({scale:scale*pixelRatio});
-          try{await page.render({canvasContext:chunk.canvas.getContext('2d',{alpha:false}),viewport,transform:[1,0,0,1,0,-Math.round(chunk.sourceTop*pixelRatio)]}).promise}catch(error){rendered.delete(chunk.canvas);if(error?.name!=='RenderingCancelledException')console.warn('ABOUT PDF chunk render failed',error)}
+          try{await page.render({canvasContext:chunk.canvas.getContext('2d',{alpha:false}),viewport,transform:[1,0,0,1,0,-chunk.sourceTop*pixelRatio]}).promise}catch(error){rendered.delete(chunk.canvas);if(error?.name!=='RenderingCancelledException')console.warn('ABOUT PDF chunk render failed',error)}
         }).catch(error=>{rendered.delete(chunk.canvas);if(error?.name!=='RenderingCancelledException')console.warn('ABOUT PDF chunk render failed',error)});
         return renderQueue;
       };
@@ -106,7 +108,7 @@ async function initAboutPdf(){
       chunks.slice(0,2).forEach(renderChunk);
     };
     renderChunks();
-    resizeObserver=new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(renderChunks,180)});
+    resizeObserver=new ResizeObserver(()=>{if(host.clientWidth===renderedWidth)return;clearTimeout(resizeTimer);resizeTimer=setTimeout(renderChunks,180)});
     resizeObserver.observe(host);
   }catch(error){if(!cancelled)console.warn('ABOUT PDF unavailable',error)}
 }
@@ -360,5 +362,5 @@ function bindTryOn(){if(!$('.tryon-page'))return;preloadTryOnWornImages();docume
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;if(location.hash==='#/shop')render();else location.hash='/shop'});document.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{let a=saved(),id=b.dataset.like;a=a.includes(id)?a.filter(x=>x!==id):[...a,id];localStorage.setItem('lencia-likes',JSON.stringify(a));b.setAttribute('aria-pressed',a.includes(id))});document.querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>modal(`<h2>${b.dataset.info}</h2><p>내용 준비 중입니다.</p>`));document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>action(b.dataset.action));document.querySelectorAll('[data-reservation-cancel]').forEach(button=>button.onclick=()=>openReservationCancel(button.dataset.reservationCancel));$('#reservation')?.addEventListener('submit',e=>{e.preventDefault();sessionStorage.setItem('lencia-reservation',JSON.stringify({product:e.submitter.dataset.product,power:$('#power').value}));location.hash='/booking'});document.querySelectorAll('[data-care-action="open"]').forEach(button=>button.onclick=openLensCare);$('#my-settings')?.addEventListener('submit',event=>{event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;localStorage.setItem('lencia-profile',JSON.stringify({name:form.elements.namedItem('name').value.trim(),email:form.elements.namedItem('email').value.trim()}));const status=form.querySelector('[role="status"]')||form.appendChild(document.createElement('p'));status.setAttribute('role','status');status.textContent='설정이 저장되었습니다.'});bindTryOn();}
 async function action(a){if(a==='all'){filter='전체';query='';if(location.hash==='#/shop')render();else location.hash='/shop'}if(a==='search')openLensSearch();if(a==='account')modal(`<h2>저장한 렌즈</h2>${products.filter(p=>saved().includes(p.id)).map(p=>`<p><a href="#/product/${p.id}" onclick="document.querySelector('dialog').close()">${p.name}</a></p>`).join('')||'<p>상품의 하트를 눌러 렌즈를 저장하세요.</p>'}`);if(a==='instagram'){if(config.instagram)window.open(config.instagram,'_blank','noopener');else modal('<h2>Instagram</h2><p>공식 Instagram 계정 연결을 준비 중입니다.</p>')}if(a==='gallery'){const detailImage=$('.detail-image[data-gallery]');if(detailImage){const step=Number(detailImage.querySelector('[data-action="gallery"]')?.dataset.galleryStep||1);const thumbs=[...document.querySelectorAll('.detail-thumb[data-gallery-index]')];const current=Number(detailImage.dataset.galleryIndex||0);const index=thumbs.length?(current+step+thumbs.length)%thumbs.length:0;const target=thumbs.find(item=>Number(item.dataset.galleryIndex)===index);if(target){target.click();return}}const img=$('#model'),other=img.dataset.other==='yes';img.src=asset(other?'1-imgUnknown372':'0-imgUnknown141');img.dataset.other=other?'no':'yes';$('.image-count').textContent=other?'1 / 2':'2 / 2';}if(a==='camera'){startTryOnCamera()}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-action="account"]');if(!b)return;e.preventDefault();e.stopPropagation();location.hash='/mypage';},true);document.addEventListener('click',e=>{if(e.target.closest('[data-like]'))e.preventDefault();},true);document.addEventListener('click',e=>{const stepButton=e.target.closest('[data-gallery-step]');if(stepButton&&!e.target.closest('.detail-thumb')){const detailImage=$('.detail-image[data-gallery]');const thumbs=[...document.querySelectorAll('.detail-thumb[data-gallery-index]')];const step=Number(stepButton.dataset.galleryStep||0);const current=Number(detailImage?.dataset.galleryIndex||0);const nextIndex=thumbs.length?(current+step+thumbs.length)%thumbs.length:0;const target=thumbs.find(item=>Number(item.dataset.galleryIndex)===nextIndex);if(target){target.click();return}}const b=e.target.closest('[data-detail-image]');if(!b)return;const img=$('#model');if(!img)return;img.src=b.dataset.detailImage;img.alt=b.dataset.imageAlt||img.alt;const count=$('.image-count');if(count&&b.dataset.imageCount)count.textContent=b.dataset.imageCount;const detailImage=$('.detail-image[data-gallery]');if(detailImage&&b.dataset.galleryIndex!=null)detailImage.dataset.galleryIndex=b.dataset.galleryIndex;document.querySelectorAll('.detail-thumb').forEach(t=>t.classList.toggle('is-active',t===b));});$('.close').onclick=()=>$('#dialog').close();$('#dialog').addEventListener('click',event=>{if(event.target!==$('#dialog'))return;const dialog=$('#dialog');if(dialog.classList.contains('search-dialog')||dialog.classList.contains('reservation-cancel-dialog'))dialog.close()});document.addEventListener('submit',event=>{if(event.target?.id!=='booking-form')return;const selected=event.target.querySelector('[data-booking-product][aria-pressed="true"]');if(selected){try{localStorage.setItem('lencia-lens-care-product',selected.dataset.bookingProduct)}catch{}}},true);window.addEventListener('hashchange',render);render();
-window.addEventListener('hashchange',()=>{if($('.about-pdf'))initAboutPdf()});
+window.addEventListener('hashchange',()=>{cleanupAboutPdf();if($('.about-pdf'))initAboutPdf()});
 if($('.about-pdf'))initAboutPdf();

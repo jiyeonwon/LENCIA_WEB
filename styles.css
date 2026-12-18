@@ -623,3 +623,9 @@
 .about-pdf-package-hand{display:block;width:100%;height:auto;margin:0;padding:0;border:0;object-fit:contain}
 .about-pdf-brand-naming{display:block;width:100%;height:auto;margin:0;padding:0;border:0;object-fit:contain}
 .about-pdf-package-seam{position:absolute;z-index:1;left:0;right:0;height:2px;background:#000;pointer-events:none}
+@media(max-width:767px){
+  .detail-breadcrumb{flex-wrap:wrap}
+  .detail-gallery,.detail-copy,.tryon-workspace>*,.my-content,.my-record-copy{min-width:0}
+  .my-profile>div:nth-child(2),.my-record-kicker,.my-record-meta{min-width:0;overflow-wrap:anywhere}
+  #dialog{max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);overflow-y:auto}
+}
