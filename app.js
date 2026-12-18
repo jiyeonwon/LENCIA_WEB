@@ -61,18 +61,23 @@ async function initAboutPdf(){
     const renderChunks=()=>{
       if(cancelled||!host.isConnected)return;
       const width=Math.max(1,host.clientWidth),pixelRatio=Math.min(window.devicePixelRatio||1,2),scale=width/baseViewport.width;
-      // Skip only the package dieline spread; keep the original PDF and all other artwork intact.
-      const cutStart=19787*scale,cutEnd=21424*scale,cutHeight=cutEnd-cutStart;
-      const pageHeight=(baseViewport.height-1637)*scale,chunkHeight=1800,rendered=new Map();
+      // Replace the dieline and cropped package photo with the full original photo.
+      const packageStart=19787,packageEnd=22504,packageHeight=baseViewport.width*941/1672;
+      const removedHeight=packageEnd-packageStart-packageHeight;
+      const pageHeight=(baseViewport.height-removedHeight)*scale,chunkHeight=1800,rendered=new Map();
       observer?.disconnect();host.replaceChildren();host.style.setProperty('--about-pdf-height',`${pageHeight}px`);
       const chunks=[];
-      for(const segment of [{start:0,end:cutStart,shift:0},{start:cutStart,end:pageHeight,shift:cutHeight}]){
+      for(const segment of [{start:0,end:packageStart*scale,shift:0},{start:(packageStart+packageHeight)*scale,end:pageHeight,shift:removedHeight*scale}]){
+        if(segment.shift){
+          const packageImage=document.createElement('img');
+          packageImage.className='about-pdf-package-hand';packageImage.src='assets/images/about-package-hand.png';packageImage.alt='손으로 든 LENCIA GLACIER 렌즈 패키지';packageImage.decoding='async';host.appendChild(packageImage);
+        }
         for(let top=segment.start;top<segment.end;top+=chunkHeight){
           const height=Math.min(chunkHeight,segment.end-top),canvas=document.createElement('canvas');
           canvas.className='about-pdf-canvas';canvas.dataset.index=String(chunks.length);canvas.width=Math.max(1,Math.round(width*pixelRatio));canvas.height=Math.max(1,Math.round(height*pixelRatio));canvas.style.width='100%';canvas.style.height=`${height}px`;canvas.setAttribute('aria-label',`LENCIA 포트폴리오 ${chunks.length+1}`);host.appendChild(canvas);chunks.push({canvas,sourceTop:top+segment.shift,height});
         }
       }
-      reels.style.top=`${(0.9295*baseViewport.height-1637)/(baseViewport.height-1637)*100}%`;
+      reels.style.top=`${(0.9295*baseViewport.height-removedHeight)/(baseViewport.height-removedHeight)*100}%`;
       logoMotion.style.top=`${5860*scale}px`;
       host.appendChild(logoMotion);
       host.appendChild(reels);

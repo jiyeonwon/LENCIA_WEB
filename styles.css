@@ -620,3 +620,4 @@
 .about-page{width:100%;margin:0;padding:0;overflow-x:hidden;background:#fff}.about-pdf{width:100%;margin:0;padding:0;overflow:hidden;background:#fff}.about-pdf-canvas{display:block;width:100%;height:auto;margin:0;padding:0;border:0;vertical-align:top}.about-pdf-status{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .about-pdf{position:relative}.about-pdf-reels{position:absolute;z-index:1;left:12.5%;top:92.95%;display:block;width:75%;height:auto;aspect-ratio:16/9;object-fit:contain;border:0;box-shadow:none;background:transparent}
 .about-pdf-logo-motion{position:absolute;z-index:1;left:11%;display:block;width:78%;height:auto;aspect-ratio:16/9;object-fit:contain;border:0;box-shadow:none;background:#fff}
+.about-pdf-package-hand{display:block;width:100%;height:auto;margin:0;padding:0;border:0;object-fit:contain}
