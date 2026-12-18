@@ -59,12 +59,18 @@ async function initAboutPdf(){
     const renderChunks=()=>{
       if(cancelled||!host.isConnected)return;
       const width=Math.max(1,host.clientWidth),pixelRatio=Math.min(window.devicePixelRatio||1,2),scale=width/baseViewport.width;
-      const pageHeight=baseViewport.height*scale,chunkHeight=1800,count=Math.ceil(pageHeight/chunkHeight),rendered=new Map();
+      // Skip only the package dieline spread; keep the original PDF and all other artwork intact.
+      const cutStart=19787*scale,cutEnd=21424*scale,cutHeight=cutEnd-cutStart;
+      const pageHeight=(baseViewport.height-1637)*scale,chunkHeight=1800,rendered=new Map();
       observer?.disconnect();host.replaceChildren();host.style.setProperty('--about-pdf-height',`${pageHeight}px`);
-      const chunks=Array.from({length:count},(_,index)=>{
-        const top=index*chunkHeight,height=Math.min(chunkHeight,pageHeight-top),canvas=document.createElement('canvas');
-        canvas.className='about-pdf-canvas';canvas.dataset.index=String(index);canvas.width=Math.max(1,Math.round(width*pixelRatio));canvas.height=Math.max(1,Math.round(height*pixelRatio));canvas.style.width='100%';canvas.style.height=`${height}px`;canvas.setAttribute('aria-label',`LENCIA 포트폴리오 ${index+1} / ${count}`);host.appendChild(canvas);return {canvas,top,height};
-      });
+      const chunks=[];
+      for(const segment of [{start:0,end:cutStart,shift:0},{start:cutStart,end:pageHeight,shift:cutHeight}]){
+        for(let top=segment.start;top<segment.end;top+=chunkHeight){
+          const height=Math.min(chunkHeight,segment.end-top),canvas=document.createElement('canvas');
+          canvas.className='about-pdf-canvas';canvas.dataset.index=String(chunks.length);canvas.width=Math.max(1,Math.round(width*pixelRatio));canvas.height=Math.max(1,Math.round(height*pixelRatio));canvas.style.width='100%';canvas.style.height=`${height}px`;canvas.setAttribute('aria-label',`LENCIA 포트폴리오 ${chunks.length+1}`);host.appendChild(canvas);chunks.push({canvas,sourceTop:top+segment.shift,height});
+        }
+      }
+      reels.style.top=`${(0.9295*baseViewport.height-1637)/(baseViewport.height-1637)*100}%`;
       host.appendChild(reels);
       reels.play().catch(()=>{});
       let renderQueue=Promise.resolve();
@@ -74,7 +80,7 @@ async function initAboutPdf(){
         renderQueue=renderQueue.then(async()=>{
           if(cancelled||!chunk.canvas.isConnected)return;
           const viewport=page.getViewport({scale:scale*pixelRatio});
-          try{await page.render({canvasContext:chunk.canvas.getContext('2d',{alpha:false}),viewport,transform:[1,0,0,1,0,-Math.round(chunk.top*pixelRatio)]}).promise}catch(error){rendered.delete(chunk.canvas);if(error?.name!=='RenderingCancelledException')console.warn('ABOUT PDF chunk render failed',error)}
+          try{await page.render({canvasContext:chunk.canvas.getContext('2d',{alpha:false}),viewport,transform:[1,0,0,1,0,-Math.round(chunk.sourceTop*pixelRatio)]}).promise}catch(error){rendered.delete(chunk.canvas);if(error?.name!=='RenderingCancelledException')console.warn('ABOUT PDF chunk render failed',error)}
         }).catch(error=>{rendered.delete(chunk.canvas);if(error?.name!=='RenderingCancelledException')console.warn('ABOUT PDF chunk render failed',error)});
         return renderQueue;
       };
