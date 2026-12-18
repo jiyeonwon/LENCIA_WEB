@@ -54,6 +54,8 @@ async function initAboutPdf(){
     const pdf=await pdfjs.getDocument({url:host.dataset.pdfSrc,rangeChunkSize:262144,disableAutoFetch:false,disableStream:false}).promise;
     const page=await pdf.getPage(1);
     const baseViewport=page.getViewport({scale:1});
+    const reels=document.createElement('video');
+    reels.className='about-pdf-reels';reels.src='assets/video/lencia-reels.mp4';reels.autoplay=true;reels.loop=true;reels.muted=true;reels.defaultMuted=true;reels.playsInline=true;reels.controls=false;reels.setAttribute('playsinline','');reels.setAttribute('aria-label','LENCIA Reels 영상');
     const renderChunks=()=>{
       if(cancelled||!host.isConnected)return;
       const width=Math.max(1,host.clientWidth),pixelRatio=Math.min(window.devicePixelRatio||1,2),scale=width/baseViewport.width;
@@ -63,6 +65,8 @@ async function initAboutPdf(){
         const top=index*chunkHeight,height=Math.min(chunkHeight,pageHeight-top),canvas=document.createElement('canvas');
         canvas.className='about-pdf-canvas';canvas.dataset.index=String(index);canvas.width=Math.max(1,Math.round(width*pixelRatio));canvas.height=Math.max(1,Math.round(height*pixelRatio));canvas.style.width='100%';canvas.style.height=`${height}px`;canvas.setAttribute('aria-label',`LENCIA 포트폴리오 ${index+1} / ${count}`);host.appendChild(canvas);return {canvas,top,height};
       });
+      host.appendChild(reels);
+      reels.play().catch(()=>{});
       let renderQueue=Promise.resolve();
       const renderChunk=chunk=>{
         if(cancelled||rendered.has(chunk.canvas)||!chunk.canvas.isConnected)return renderQueue;
