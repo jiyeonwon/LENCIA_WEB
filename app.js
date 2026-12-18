@@ -56,6 +56,8 @@ async function initAboutPdf(){
     const baseViewport=page.getViewport({scale:1});
     const reels=document.createElement('video');
     reels.className='about-pdf-reels';reels.src='assets/video/lencia-reels.mp4';reels.autoplay=true;reels.loop=true;reels.muted=true;reels.defaultMuted=true;reels.playsInline=true;reels.controls=false;reels.setAttribute('playsinline','');reels.setAttribute('aria-label','LENCIA Reels 영상');
+    const logoMotion=document.createElement('video');
+    logoMotion.className='about-pdf-logo-motion';logoMotion.src='assets/video/lencia-logo-stroke-reveal.mp4';logoMotion.autoplay=true;logoMotion.loop=true;logoMotion.muted=true;logoMotion.defaultMuted=true;logoMotion.playsInline=true;logoMotion.controls=false;logoMotion.setAttribute('playsinline','');logoMotion.setAttribute('aria-label','LENCIA 로고 모션 영상');
     const renderChunks=()=>{
       if(cancelled||!host.isConnected)return;
       const width=Math.max(1,host.clientWidth),pixelRatio=Math.min(window.devicePixelRatio||1,2),scale=width/baseViewport.width;
@@ -71,7 +73,10 @@ async function initAboutPdf(){
         }
       }
       reels.style.top=`${(0.9295*baseViewport.height-1637)/(baseViewport.height-1637)*100}%`;
+      logoMotion.style.top=`${5860*scale}px`;
+      host.appendChild(logoMotion);
       host.appendChild(reels);
+      logoMotion.play().catch(()=>{});
       reels.play().catch(()=>{});
       let renderQueue=Promise.resolve();
       const renderChunk=chunk=>{
