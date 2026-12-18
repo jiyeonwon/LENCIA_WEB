@@ -62,13 +62,19 @@ async function initAboutPdf(){
       if(cancelled||!host.isConnected)return;
       const width=Math.max(1,host.clientWidth),pixelRatio=Math.min(window.devicePixelRatio||1,2),scale=width/baseViewport.width;
       // Replace the dieline and cropped package photo with the full original photo.
+      const namingStart=7195,namingEnd=8000,namingHeight=804;
       const packageStart=19787,packageEnd=22504,packageHeight=baseViewport.width*941/1672;
-      const removedHeight=packageEnd-packageStart-packageHeight;
+      const namingShift=namingEnd-namingStart-namingHeight;
+      const removedHeight=namingShift+packageEnd-packageStart-packageHeight;
       const pageHeight=(baseViewport.height-removedHeight)*scale,chunkHeight=1800,rendered=new Map();
       observer?.disconnect();host.replaceChildren();host.style.setProperty('--about-pdf-height',`${pageHeight}px`);
       const chunks=[];
-      for(const segment of [{start:0,end:packageStart*scale,shift:0},{start:(packageStart+packageHeight)*scale,end:pageHeight,shift:removedHeight*scale}]){
-        if(segment.shift){
+      for(const segment of [{start:0,end:namingStart*scale,shift:0},{start:(namingStart+namingHeight)*scale,end:(packageStart-namingShift)*scale,shift:namingShift*scale,image:'naming'},{start:(packageStart-namingShift+packageHeight)*scale,end:pageHeight,shift:removedHeight*scale,image:'package'}]){
+        if(segment.image==='naming'){
+          const namingImage=document.createElement('img');
+          namingImage.className='about-pdf-brand-naming';namingImage.src='assets/images/about-brand-naming.png';namingImage.alt='LENCIA 브랜드 네이밍';namingImage.decoding='async';host.appendChild(namingImage);
+        }
+        if(segment.image==='package'){
           const packageImage=document.createElement('img');
           packageImage.className='about-pdf-package-hand';packageImage.src='assets/images/about-package-hand.png';packageImage.alt='손으로 든 LENCIA GLACIER 렌즈 패키지';packageImage.decoding='async';host.appendChild(packageImage);
         }
