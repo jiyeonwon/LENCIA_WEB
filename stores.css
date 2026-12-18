@@ -27,6 +27,7 @@
 .store-photo{display:block;width:100%;aspect-ratio:330/155;object-fit:cover;border-radius:10px;overflow:hidden;background-color:#e6eef7}
 img[src*="store-seomyeon"]{object-position:center 42%}
 img[src*="store-hongdae"]{object-position:center 48%}
+img[src*="store-seongsu"]{object-position:center 35%}
 /* Only the supplied store photographs are displayed; all UI is real HTML. */
 .store-photo-reference{background-image:url('assets/stores/reference-list.png');background-repeat:no-repeat;background-size:465.454545% 660.645161%}
 .store-photo-seongsu{background-position:31.59204% 48.331416%}
