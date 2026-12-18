@@ -170,14 +170,28 @@ const bookingViews=createBooking({config,products,PageTitle,esc,asset,productIma
 let cleanupHomeMotion=()=>{};
 function initHomeMotion(){
   const section=$('.home-page .collection');
-  if(!section||!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  let timer=0;
-  const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting))reveal()},{rootMargin:'0px 0px -8% 0px'});
-  const reveal=()=>{section.classList.add('is-visible');clearTimeout(timer);observer.disconnect()};
-  section.classList.add('home-motion-ready');
-  observer.observe(section);
-  timer=window.setTimeout(reveal,3000);
-  cleanupHomeMotion=()=>{clearTimeout(timer);observer.disconnect()};
+  if(!section||!('IntersectionObserver' in window)||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+  const targets=[...section.querySelectorAll('.collection-label,.collection h1,.collection-sub,.collection-item,.collection-button')];
+  let observer;
+  const reveal=element=>{
+    if(element.classList.contains('collection-item'))element.querySelectorAll('[data-home-reveal]').forEach(child=>child.classList.add('is-visible'));
+    else element.classList.add('is-visible');
+    observer?.unobserve(element);
+  };
+  const checkVisible=()=>targets.forEach(element=>{
+    if(element.classList.contains('is-visible')||element.classList.contains('collection-item')&&element.querySelector('[data-home-reveal]')?.classList.contains('is-visible'))return;
+    const box=element.getBoundingClientRect();
+    if(box.top<window.innerHeight*.92&&box.bottom>0)reveal(element);
+  });
+  try{
+    observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)reveal(entry.target)}),{rootMargin:'0px 0px -8% 0px',threshold:0});
+    targets.forEach(element=>observer.observe(element));
+    section.classList.add('home-motion-ready');
+    window.addEventListener('scroll',checkVisible,{passive:true});
+    window.addEventListener('resize',checkVisible);
+    requestAnimationFrame(checkVisible);
+    cleanupHomeMotion=()=>{observer.disconnect();window.removeEventListener('scroll',checkVisible);window.removeEventListener('resize',checkVisible)};
+  }catch{observer?.disconnect();section.classList.remove('home-motion-ready')}
 }
 function render(){cleanupHomeMotion();storeViews.cleanup();if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}if(tryOnFrame){cancelAnimationFrame(tryOnFrame);tryOnFrame=0;}if(tryOnResizeObserver){tryOnResizeObserver.disconnect();tryOnResizeObserver=null;}if(tryOnFaceLandmarker?.close){tryOnFaceLandmarker.close();tryOnFaceLandmarker=null;}tryOnModelLandmarks=null;tryOnModelImage=null;tryOnLensImage=null;const [route,id,storeId]=location.hash.replace(/^#\/?/,'').split('/');if(route==='shop'&&id==='month')filter='한달용';const isHome=!route;const brandFooterRoutes=new Set(['shop','stores','try-on','about']);$('#app').classList.toggle('home-page',isHome);$('#app').innerHTML=header()+(route==='shop'?shop():route==='product'?detail(id):route==='try-on'?tryOn(id):route==='stores'?storeViews.render(id,storeId):route==='booking'?bookingViews.render(id,storeId):route==='mypage'?mypage(id):route==='about'?about():route==='collection'?collection(id):home())+(isHome||brandFooterRoutes.has(route)?(isHome?'':footer(true)):(route==='mypage'||route==='try-on'||route==='booking'?'':footer()));document.title='LENCIA';window.scrollTo(0,0);bind();initHomeMotion();maybeShowLensCare();}
 function modal(html,search=false){const dialog=$('#dialog');dialog.classList.toggle('search-dialog',Boolean(search));dialog.classList.toggle('care-dialog',search==='care');dialog.classList.toggle('ar-dialog',search==='ar');dialog.classList.toggle('reservation-cancel-dialog',search==='reservation-cancel');if(search)dialog.setAttribute('aria-labelledby',search==='care'?'lens-care-dialog-title':search==='ar'?'ar-dialog-title':search==='reservation-cancel'?'reservation-cancel-title':'search-dialog-title');else dialog.removeAttribute('aria-labelledby');$('#dialog-content').innerHTML=html;dialog.showModal();if(search==='care'||search==='ar'||search==='reservation-cancel'){dialog.tabIndex=-1;dialog.focus({preventScroll:true})}}
