@@ -659,7 +659,8 @@
 .tryon-link{justify-content:center;text-align:center}
 #dialog.search-dialog .search-submit{border-color:transparent}
 @media(max-width:767px){
-  .about-pdf-mobile-slice{display:block;width:100%;height:auto;max-width:none;margin:0;padding:0;border:0;outline:0;box-shadow:none}
   .btn.primary,.detail-actions .btn.primary,.my-primary-btn,.tryon-link-primary,.store-button-primary,#dialog.search-dialog .search-submit{border:0;box-shadow:none;-webkit-appearance:none;appearance:none}
   .btn.primary:focus-visible,.detail-actions .btn.primary:focus-visible,.my-primary-btn:focus-visible,.tryon-link-primary:focus-visible,.store-button-primary:focus-visible,#dialog.search-dialog .search-submit:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 }
+
+.about-pdf-mobile-slice{display:block;width:100%;height:auto;max-width:none;margin:0;padding:0;border:0;outline:0;box-shadow:none}
