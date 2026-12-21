@@ -64,5 +64,6 @@ assert.equal(returned.filter(item=>item.classList.contains('is-selected')).lengt
 const css=fs.readFileSync('styles.css','utf8');
 assert.match(css,/\.home-page \.collection-item>div\s*\{[^}]*background:transparent/);
 assert.match(css,/\.home-page \.collection-item\.is-selected>div\s*\{[^}]*background:/);
+assert.match(css,/-webkit-mask-image:radial-gradient\(circle closest-side at center,#000 68%,transparent 72%\)/);
 console.log('PASS: Home collection reveals only after each observed region enters; returning home resets the motion.');
 w.close();
