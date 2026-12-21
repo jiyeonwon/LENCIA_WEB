@@ -60,6 +60,9 @@ async function initAboutPdf(){
   addSlices(namingEnd,packageStart);
   addImage('assets/images/about-package-hand.png','손으로 든 LENCIA GLACIER 렌즈 패키지',1672,941,'about-pdf-package-hand');
   addSlices(packageEnd,pageHeight);
+  const reelsTitleY=35304-removedHeight;
+  const reelsTitleCover=document.createElement('span');reelsTitleCover.className='about-pdf-reels-title-cover';reelsTitleCover.style.top=`${reelsTitleY/contentHeight*100}%`;fragment.appendChild(reelsTitleCover);
+  const reelsTitle=document.createElement('span');reelsTitle.className='about-pdf-reels-title';reelsTitle.textContent='Reels';reelsTitle.style.top=`${(reelsTitleY+200)/contentHeight*100}%`;fragment.appendChild(reelsTitle);
   const video=(cls,src,label,top)=>{const el=document.createElement('video');el.className=cls;el.src=src;el.autoplay=true;el.loop=true;el.muted=true;el.defaultMuted=true;el.playsInline=true;el.controls=false;el.setAttribute('playsinline','');el.setAttribute('aria-label',label);el.style.top=`${top/contentHeight*100}%`;fragment.appendChild(el)};
   video('about-pdf-logo-motion','assets/video/lencia-logo-stroke-reveal.mp4','LENCIA 로고 모션 영상',5860);
   video('about-pdf-reels','assets/video/lencia-reels.mp4','LENCIA Reels 영상',.9295*pageHeight-removedHeight);
