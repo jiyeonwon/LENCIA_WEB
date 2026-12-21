@@ -87,3 +87,16 @@
 @media(max-width:1100px){.booking-layout{grid-template-columns:minmax(0,1.45fr) minmax(280px,.85fr);gap:18px}.booking-form{padding:4px 22px}.booking-summary{padding:22px}.booking-store-card{grid-template-columns:150px 1fr}.booking-store-card .store-button{grid-column:2;justify-self:start}.booking-product-grid{gap:7px}}
 @media(max-width:800px){.booking-layout{grid-template-columns:1fr}.booking-summary{position:static}.booking-store-card{grid-template-columns:180px 1fr}.booking-store-card .store-button{grid-column:2}.booking-page{padding-bottom:64px}}
 @media(max-width:600px){.booking-page{padding-top:28px}.booking-layout{margin-top:22px;min-width:0}.booking-form{padding:0 18px;min-width:0}.booking-section{padding:24px 0;min-width:0}.booking-store-card{grid-template-columns:1fr;gap:12px}.booking-store-card .store-photo{max-width:100%;aspect-ratio:330/155}.booking-store-card .store-button{grid-column:1}.booking-store-choices{grid-template-columns:1fr}.booking-fields.two{grid-template-columns:minmax(0,1fr)}.booking-product-carousel .booking-product-grid{grid-auto-columns:calc((100% - 10px)/2)}.booking-product-options{grid-template-columns:minmax(0,1fr)}.booking-summary{padding:20px;min-width:0}.booking-complete{margin:24px auto 0;padding:24px}.booking-complete dl{grid-template-columns:1fr;gap:5px;margin:22px 0}.booking-complete dd{margin-bottom:10px}}
+/* Safari's native date field has an intrinsic width and no empty-state label. */
+.booking-date-wrap{display:block;position:relative;width:100%;min-width:0;max-width:100%}
+.booking-date-display{display:none}
+@media(max-width:600px){
+  .booking-fields,.booking-fields.two,.booking-product-options{min-width:0;max-width:100%}
+  .booking-fields label,.booking-product-options>label,.booking-product-options>div{width:100%;min-width:0;max-width:100%}
+  .booking-date-wrap{height:44px}
+  .booking-date-display{display:flex;align-items:center;width:100%;height:44px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:9px 12px;border:1px solid #b7cbe7;border-radius:5px;background:#ffffffc9;color:#172d50;font-size:13px;font-weight:400;pointer-events:none}
+  .booking-date-wrap input[type=date]{position:absolute;inset:0;display:block;width:100%;height:44px;min-width:0;max-width:100%;margin:0;padding:0;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+  .booking-date-wrap:focus-within .booking-date-display{outline:2px solid var(--blue);outline-offset:2px}
+  .booking-select-wrap,.booking-select-wrap select,.booking-product-options select,.booking-quantity{width:100%;min-width:0;max-width:100%;height:44px;min-height:44px;box-sizing:border-box}
+  .booking-product-card:hover:not(.is-selected){background:#ffffff80;border-color:#d9e5f6}
+}

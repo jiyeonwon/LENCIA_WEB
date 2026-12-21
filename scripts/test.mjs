@@ -28,4 +28,5 @@ assert.match(doc.querySelector('#ar-download-status').textContent,/링크를 준
 doc.querySelector('#dialog .close').click();
 assert.equal(doc.querySelector('#dialog').open,false);
 assert.equal(doc.querySelector('.tryon-workspace').dataset.selected,selectedLens);
-console.log('PASS: 9 routes, local image files, filtering, search, likes, gallery, power selection, reservation handoff, account navigation, color preview, virtual try-on controls.');console.log('Layout, browser rendering, camera permissions and MediaPipe availability are not covered by DOM tests.');w.close();
+w.matchMedia=()=>({matches:true});await route('/shop');await route('/about');assert.equal(doc.querySelectorAll('.about-pdf-mobile-slice').length,23);assert.equal(doc.querySelectorAll('.about-pdf-canvas').length,0);assert.equal(doc.querySelectorAll('.about-pdf video').length,2);assert.equal(doc.querySelectorAll('.about-pdf-brand-naming,.about-pdf-package-hand').length,2);
+console.log('PASS: 9 routes, local image files, filtering, search, likes, gallery, power selection, reservation handoff, account navigation, color preview, virtual try-on controls, mobile ABOUT slices.');console.log('Layout, browser rendering, camera permissions and MediaPipe availability are not covered by DOM tests.');w.close();

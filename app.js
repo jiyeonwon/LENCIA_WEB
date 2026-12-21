@@ -44,7 +44,31 @@ function about(){return `<main id="main" class="about-page" aria-label="ABOUT LE
 let cleanupAboutPdf=()=>{};
 async function initAboutPdf(){
   const host=$('.about-pdf');
-  if(!host||typeof window==='undefined'||typeof IntersectionObserver==='undefined'||typeof ResizeObserver==='undefined')return;
+  if(!host||typeof window==='undefined')return;
+  if(typeof window.matchMedia==='function'&&window.matchMedia('(max-width: 767px)').matches){
+    // Mobile Safari can silently drop paint operations on the 38,300pt PDF page.
+    // Serve exact, lossless crops of that page at its native 1,920px width instead.
+    const pageWidth=1920,pageHeight=38300,namingStart=7195,namingEnd=8000,packageStart=19787,packageEnd=22504;
+    const packageHeight=pageWidth*941/1672;
+    const removedHeight=(namingEnd-namingStart-804)+(packageEnd-packageStart-packageHeight);
+    const contentHeight=pageHeight-removedHeight;
+    const fragment=document.createDocumentFragment();
+    const addImage=(src,alt,width,height,cls='about-pdf-mobile-slice')=>{const img=document.createElement('img');img.className=cls;img.src=src;img.alt=alt;img.width=width;img.height=height;img.decoding='async';fragment.appendChild(img)};
+    const addSlices=(start,end)=>{for(let top=start;top<end;top+=1600)addImage(`assets/pdf/mobile/portfolio-${top}.png`,`LENCIA 포트폴리오 ${Math.floor(top/1600)+1}`,pageWidth,Math.min(1600,end-top))};
+    addSlices(0,namingStart);
+    addImage('assets/images/about-brand-naming.png','LENCIA 브랜드 네이밍',pageWidth,804,'about-pdf-brand-naming');
+    addSlices(namingEnd,packageStart);
+    addImage('assets/images/about-package-hand.png','손으로 든 LENCIA GLACIER 렌즈 패키지',1672,941,'about-pdf-package-hand');
+    addSlices(packageEnd,pageHeight);
+    const video=(cls,src,label,top)=>{const el=document.createElement('video');el.className=cls;el.src=src;el.autoplay=true;el.loop=true;el.muted=true;el.defaultMuted=true;el.playsInline=true;el.controls=false;el.setAttribute('playsinline','');el.setAttribute('aria-label',label);el.style.top=`${top/contentHeight*100}%`;fragment.appendChild(el)};
+    video('about-pdf-logo-motion','assets/video/lencia-logo-stroke-reveal.mp4','LENCIA 로고 모션 영상',5860);
+    video('about-pdf-reels','assets/video/lencia-reels.mp4','LENCIA Reels 영상',.9295*pageHeight-removedHeight);
+    host.replaceChildren(fragment);
+    host.querySelectorAll('video').forEach(el=>el.play().catch(()=>{}));
+    cleanupAboutPdf=()=>{};
+    return;
+  }
+  if(typeof IntersectionObserver==='undefined'||typeof ResizeObserver==='undefined')return;
   let cancelled=false,observer=null,resizeObserver=null,resizeTimer=0,renderedWidth=0;
   cleanupAboutPdf=()=>{cancelled=true;observer?.disconnect();resizeObserver?.disconnect();clearTimeout(resizeTimer)};
   try{
